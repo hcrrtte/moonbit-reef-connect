@@ -1,0 +1,39 @@
+name: MoonBit CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup MoonBit Toolchain
+        uses: moonbit-community/setup-moonbit@v1
+
+      - name: Verify MoonBit Version
+        run: moon version --all
+
+      - name: Type Check Project (--deny-warn)
+        run: moon check --deny-warn
+
+      - name: Run Unit Tests (--deny-warn)
+        run: moon test --deny-warn
+
+      - name: Check Code Formatting
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: Check Generated Interface Specs
+        run: |
+          moon info
+          git diff --exit-code
+
+      - name: Execute Main CLI Entrypoint
+        run: moon run src/main.mbt -- sim
