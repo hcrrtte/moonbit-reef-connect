@@ -1,37 +1,42 @@
-///| Result of ecological community / sub-population cluster detection
+///|
+/// Result of ecological community / sub-population cluster detection
 pub struct CommunityResult {
   node_community_map : Array[Int]
   num_communities : Int
   modularity_score : Double
 } derive(Debug, Eq)
 
-///| Creates community result
+///|
+/// Creates community result
 pub fn CommunityResult::new(
   node_community_map~ : Array[Int],
   num_communities~ : Int,
-  modularity_score~ : Double
+  modularity_score~ : Double,
 ) -> CommunityResult {
   { node_community_map, num_communities, modularity_score }
 }
 
-///| Louvain-style modularity optimization detector for identifying ecological sub-populations
+///|
+/// Louvain-style modularity optimization detector for identifying ecological sub-populations
 pub struct LouvainCommunityDetector {
   graph : ReefGraph
   mat : @matrix.DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates community detector
+///|
+/// Creates community detector
 pub fn LouvainCommunityDetector::new(
   graph~ : ReefGraph,
-  mat~ : @matrix.DispersalMatrix
+  mat~ : @matrix.DispersalMatrix,
 ) -> LouvainCommunityDetector {
   { graph, mat }
 }
 
-///| Computes network modularity score Q = sum_ij [ (A_ij - k_i * k_j / 2m) * delta(c_i, c_j) ] / 2m
+///|
+/// Computes network modularity score Q = sum_ij [ (A_ij - k_i * k_j / 2m) * delta(c_i, c_j) ] / 2m
 pub fn LouvainCommunityDetector::compute_modularity(
   self : LouvainCommunityDetector,
-  communities : Array[Int]
+  communities : Array[Int],
 ) -> Double {
   let n = self.graph.num_nodes
   if n == 0 {
@@ -67,10 +72,11 @@ pub fn LouvainCommunityDetector::compute_modularity(
   q / m2
 }
 
-///| Executes community detection and greedy modularity maximization
+///|
+/// Executes community detection and greedy modularity maximization
 pub fn LouvainCommunityDetector::detect_communities(
   self : LouvainCommunityDetector,
-  max_passes? : Int = 10
+  max_passes? : Int = 10,
 ) -> CommunityResult {
   let n = self.graph.num_nodes
   let communities = Array::make(n, 0)

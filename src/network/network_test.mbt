@@ -1,4 +1,5 @@
-///| Unit tests for reef graph, ecological metrics, and Louvain community detection
+///|
+/// Unit tests for reef graph, ecological metrics, and Louvain community detection
 test "reef graph construction and edge addition" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -22,6 +23,7 @@ test "reef graph construction and edge addition" {
   assert_eq(out_edges[0].weight, 0.75)
 }
 
+///|
 test "node ecological metrics and source sink ratio" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -60,6 +62,7 @@ test "node ecological metrics and source sink ratio" {
   assert_eq(m2.source_sink_ratio, -1.0) // Pure sink
 }
 
+///|
 test "louvain community detection" {
   let r1 = @types.ReefNode::new(
     id=1,

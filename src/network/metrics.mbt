@@ -1,4 +1,5 @@
-///| Ecological connectivity metrics for an individual reef patch node
+///|
+/// Ecological connectivity metrics for an individual reef patch node
 pub struct NodeMetrics {
   node_idx : Int
   in_degree : Double
@@ -12,7 +13,8 @@ pub struct NodeMetrics {
   stepping_stone_index : Double
 } derive(Debug, Eq)
 
-///| Computes Source-Sink Ratio: S_i = (Out - In) / (Out + In), ranges from -1.0 (pure sink) to +1.0 (pure source)
+///|
+/// Computes Source-Sink Ratio: S_i = (Out - In) / (Out + In), ranges from -1.0 (pure sink) to +1.0 (pure source)
 pub fn compute_source_sink_ratio(out_deg : Double, in_deg : Double) -> Double {
   let denom = out_deg + in_deg
   if denom <= 0.0 {
@@ -22,24 +24,27 @@ pub fn compute_source_sink_ratio(out_deg : Double, in_deg : Double) -> Double {
   }
 }
 
-///| Metric calculation engine for ecological reef networks
+///|
+/// Metric calculation engine for ecological reef networks
 pub struct NetworkMetricsEngine {
   graph : ReefGraph
   mat : @matrix.DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates a metrics engine
+///|
+/// Creates a metrics engine
 pub fn NetworkMetricsEngine::new(
   graph~ : ReefGraph,
-  mat~ : @matrix.DispersalMatrix
+  mat~ : @matrix.DispersalMatrix,
 ) -> NetworkMetricsEngine {
   { graph, mat }
 }
 
-///| Computes full node metric profile for node_idx
+///|
+/// Computes full node metric profile for node_idx
 pub fn NetworkMetricsEngine::compute_node_metrics(
   self : NetworkMetricsEngine,
-  idx : Int
+  idx : Int,
 ) -> NodeMetrics {
   let n = self.graph.num_nodes
   if idx < 0 || idx >= n {
@@ -108,10 +113,11 @@ pub fn NetworkMetricsEngine::compute_node_metrics(
   }
 }
 
-///| Computes Closeness Centrality for node u using Dijkstra shortest paths
+///|
+/// Computes Closeness Centrality for node u using Dijkstra shortest paths
 fn NetworkMetricsEngine::compute_closeness(
   self : NetworkMetricsEngine,
-  u : Int
+  u : Int,
 ) -> Double {
   let n = self.graph.num_nodes
   let inf = 1000000000.0
@@ -159,10 +165,11 @@ fn NetworkMetricsEngine::compute_closeness(
   }
 }
 
-///| Computes Betweenness Centrality for node u
+///|
+/// Computes Betweenness Centrality for node u
 fn NetworkMetricsEngine::compute_betweenness(
   self : NetworkMetricsEngine,
-  u : Int
+  u : Int,
 ) -> Double {
   let n = self.graph.num_nodes
   let mut betweenness = 0.0

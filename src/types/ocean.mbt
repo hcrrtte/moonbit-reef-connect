@@ -1,4 +1,5 @@
-///| Ocean current flow field grid
+///|
+/// Ocean current flow field grid
 pub struct FlowField {
   bounds : BoundingBox
   nx : Int
@@ -8,12 +9,13 @@ pub struct FlowField {
   diffusion_coeff : Double
 } derive(Debug, Eq)
 
-///| Creates a uniform or synthetic flow field grid
+///|
+/// Creates a uniform or synthetic flow field grid
 pub fn FlowField::new(
   bounds~ : BoundingBox,
   nx~ : Int,
   ny~ : Int,
-  diffusion_coeff? : Double = 10.0
+  diffusion_coeff? : Double = 10.0,
 ) -> FlowField {
   let count = nx * ny
   let u_grid = Array::make(count, 0.0)
@@ -21,17 +23,19 @@ pub fn FlowField::new(
   { bounds, nx, ny, u_grid, v_grid, diffusion_coeff }
 }
 
-///| Gets grid linear index from cell (ix, iy)
+///|
+/// Gets grid linear index from cell (ix, iy)
 fn FlowField::index(self : FlowField, ix : Int, iy : Int) -> Int {
   iy * self.nx + ix
 }
 
-///| Sets velocity vector at grid cell (ix, iy)
+///|
+/// Sets velocity vector at grid cell (ix, iy)
 pub fn FlowField::set_velocity(
   self : FlowField,
   ix : Int,
   iy : Int,
-  vel : Vector2D
+  vel : Vector2D,
 ) -> Unit {
   if ix >= 0 && ix < self.nx && iy >= 0 && iy < self.ny {
     let idx = self.index(ix, iy)
@@ -40,7 +44,8 @@ pub fn FlowField::set_velocity(
   }
 }
 
-///| Samples velocity vector at arbitrary spatial coordinate (x, y) using bilinear interpolation
+///|
+/// Samples velocity vector at arbitrary spatial coordinate (x, y) using bilinear interpolation
 pub fn FlowField::sample_velocity(self : FlowField, p : Point2D) -> Vector2D {
   if !self.bounds.contains(p) {
     return Vector2D::new(0.0, 0.0)
@@ -83,12 +88,13 @@ pub fn FlowField::sample_velocity(self : FlowField, p : Point2D) -> Vector2D {
   Vector2D::new(u_interp, v_interp)
 }
 
-///| Generates a synthetic coastal jet current with mesoscale eddies
+///|
+/// Generates a synthetic coastal jet current with mesoscale eddies
 pub fn FlowField::generate_coastal_jet(
   bounds~ : BoundingBox,
   nx~ : Int,
   ny~ : Int,
-  jet_speed? : Double = 0.5
+  jet_speed? : Double = 0.5,
 ) -> FlowField {
   let field = FlowField::new(bounds~, nx~, ny~, diffusion_coeff=15.0)
   let center = bounds.center()

@@ -1,14 +1,17 @@
-///| Formats double to string representation
+///|
+/// Formats double to string representation
 pub fn double_to_string(v : Double) -> String {
   "\{v}"
 }
 
-///| Formats int to string representation
+///|
+/// Formats int to string representation
 pub fn int_to_string(v : Int) -> String {
   "\{v}"
 }
 
-///| Exports array of ReefNode to JSON formatted string
+///|
+/// Exports array of ReefNode to JSON formatted string
 pub fn export_reefs_json(reefs : Array[@types.ReefNode]) -> String {
   let sb = StringBuilder::new()
   sb.write_string("[\n")
@@ -31,7 +34,8 @@ pub fn export_reefs_json(reefs : Array[@types.ReefNode]) -> String {
   sb.to_string()
 }
 
-///| Exports DispersalMatrix to 2D JSON array string
+///|
+/// Exports DispersalMatrix to 2D JSON array string
 pub fn export_matrix_json(mat : @matrix.DispersalMatrix) -> String {
   let sb = StringBuilder::new()
   let n = mat.num_reefs

@@ -1,18 +1,23 @@
-///| Settlement & mortality evaluation engine for larval particles
+///|
+/// Settlement & mortality evaluation engine for larval particles
 pub struct SettlementEngine {
   reefs : Array[@types.ReefNode]
 } derive(Debug, Eq)
 
-///| Creates a new settlement engine initialized with target reef patches
-pub fn SettlementEngine::new(reefs : Array[@types.ReefNode]) -> SettlementEngine {
-  { reefs: reefs }
+///|
+/// Creates a new settlement engine initialized with target reef patches
+pub fn SettlementEngine::new(
+  reefs : Array[@types.ReefNode],
+) -> SettlementEngine {
+  { reefs, }
 }
 
-///| Evaluates settlement arrival and natural mortality for a particle step
+///|
+/// Evaluates settlement arrival and natural mortality for a particle step
 pub fn SettlementEngine::evaluate(
   self : SettlementEngine,
   particle : Particle,
-  rng : RandomGen
+  rng : RandomGen,
 ) -> Unit {
   match particle.state {
     Dead | Settled(_) | OutOfBounds => return

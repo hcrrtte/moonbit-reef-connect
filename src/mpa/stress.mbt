@@ -1,4 +1,5 @@
-///| Summary report of connectivity robustness under climate stress or disturbance events
+///|
+/// Summary report of connectivity robustness under climate stress or disturbance events
 pub struct NetworkStressReport {
   baseline_connectivity : Double
   disturbed_connectivity : Double
@@ -6,12 +7,13 @@ pub struct NetworkStressReport {
   critical_vulnerable_nodes : Array[Int]
 } derive(Debug, Eq)
 
-///| Creates stress test report
+///|
+/// Creates stress test report
 pub fn NetworkStressReport::new(
   baseline_connectivity~ : Double,
   disturbed_connectivity~ : Double,
   retention_ratio~ : Double,
-  critical_vulnerable_nodes~ : Array[Int]
+  critical_vulnerable_nodes~ : Array[Int],
 ) -> NetworkStressReport {
   {
     baseline_connectivity,
@@ -21,23 +23,26 @@ pub fn NetworkStressReport::new(
   }
 }
 
-///| Metapopulation disturbance and network robustness stress tester
+///|
+/// Metapopulation disturbance and network robustness stress tester
 pub struct NetworkStressTester {
   reefs : Array[@types.ReefNode]
   mat : @matrix.DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates stress tester
+///|
+/// Creates stress tester
 pub fn NetworkStressTester::new(
   reefs~ : Array[@types.ReefNode],
-  mat~ : @matrix.DispersalMatrix
+  mat~ : @matrix.DispersalMatrix,
 ) -> NetworkStressTester {
   { reefs, mat }
 }
 
-///| Computes total network connectivity flux
+///|
+/// Computes total network connectivity flux
 pub fn NetworkStressTester::total_network_flux(
-  mat : @matrix.DispersalMatrix
+  mat : @matrix.DispersalMatrix,
 ) -> Double {
   let n = mat.num_reefs
   let mut total = 0.0
@@ -49,10 +54,11 @@ pub fn NetworkStressTester::total_network_flux(
   total
 }
 
-///| Simulates coral bleaching / habitat destruction of specific reef patches
+///|
+/// Simulates coral bleaching / habitat destruction of specific reef patches
 pub fn NetworkStressTester::simulate_patch_loss(
   self : NetworkStressTester,
-  failed_node_indices : Array[Int]
+  failed_node_indices : Array[Int],
 ) -> NetworkStressReport {
   let n = self.reefs.length()
   let is_failed = Array::make(n, false)

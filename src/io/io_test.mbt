@@ -1,4 +1,5 @@
-///| Unit tests for JSON/CSV export and executive report generator
+///|
+/// Unit tests for JSON/CSV export and executive report generator
 test "json and csv export for reefs and matrix" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -23,6 +24,7 @@ test "json and csv export for reefs and matrix" {
   assert_true(csv_str.length() > 0)
 }
 
+///|
 test "executive report generation" {
   let r1 = @types.ReefNode::new(
     id=1,

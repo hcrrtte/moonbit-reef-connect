@@ -1,4 +1,5 @@
-///| Compressed Sparse Row (CSR) matrix representation for large sparse connectivity networks
+///|
+/// Compressed Sparse Row (CSR) matrix representation for large sparse connectivity networks
 pub struct SparseCSR {
   num_rows : Int
   num_cols : Int
@@ -7,16 +8,18 @@ pub struct SparseCSR {
   values : Array[Double]
 } derive(Debug, Eq)
 
-///| Creates empty Sparse CSR matrix
+///|
+/// Creates empty Sparse CSR matrix
 pub fn SparseCSR::empty(num_rows : Int, num_cols : Int) -> SparseCSR {
   let row_ptr = Array::make(num_rows + 1, 0)
   { num_rows, num_cols, row_ptr, col_indices: [], values: [] }
 }
 
-///| Converts a dense DispersalMatrix into Sparse CSR format by filtering values below threshold
+///|
+/// Converts a dense DispersalMatrix into Sparse CSR format by filtering values below threshold
 pub fn SparseCSR::from_dense(
   mat : DispersalMatrix,
-  threshold? : Double = 0.0001
+  threshold? : Double = 0.0001,
 ) -> SparseCSR {
   let n = mat.num_reefs
   let row_ptr = Array::make(n + 1, 0)
@@ -40,10 +43,11 @@ pub fn SparseCSR::from_dense(
   { num_rows: n, num_cols: n, row_ptr, col_indices, values }
 }
 
-///| Performs matrix-vector multiplication Y = A * X
+///|
+/// Performs matrix-vector multiplication Y = A * X
 pub fn SparseCSR::multiply_vector(
   self : SparseCSR,
-  x : Array[Double]
+  x : Array[Double],
 ) -> Array[Double] {
   let y = Array::make(self.num_rows, 0.0)
   if x.length() != self.num_cols {
@@ -64,7 +68,8 @@ pub fn SparseCSR::multiply_vector(
   y
 }
 
-///| Transposes CSR matrix into a new CSR matrix
+///|
+/// Transposes CSR matrix into a new CSR matrix
 pub fn SparseCSR::transpose(self : SparseCSR) -> SparseCSR {
   let num_rows = self.num_cols
   let num_cols = self.num_rows

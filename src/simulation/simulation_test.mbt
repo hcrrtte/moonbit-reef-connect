@@ -1,4 +1,5 @@
-///| Unit tests for physical particle simulation and settlement engine
+///|
+/// Unit tests for physical particle simulation and settlement engine
 test "random generator consistency" {
   let rng1 = RandomGen::new(1234)
   let rng2 = RandomGen::new(1234)
@@ -7,6 +8,7 @@ test "random generator consistency" {
   assert_true(@types.abs(rng1.next_double() - rng2.next_double()) < 0.000001)
 }
 
+///|
 test "particle rk4 step" {
   let box = @types.BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = @types.FlowField::generate_coastal_jet(bounds=box, nx=10, ny=10)
@@ -25,6 +27,7 @@ test "particle rk4 step" {
   assert_true(p.location.x != 110.0 || p.location.y != 15.0)
 }
 
+///|
 test "settlement engine evaluation" {
   let reef1 = @types.ReefNode::new(
     id=1,
@@ -54,6 +57,7 @@ test "settlement engine evaluation" {
   }
 }
 
+///|
 test "full dispersal simulation run" {
   let box = @types.BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = @types.FlowField::generate_coastal_jet(bounds=box, nx=8, ny=8)
@@ -83,5 +87,7 @@ test "full dispersal simulation run" {
   let result = sim.run(seed=101)
 
   assert_eq(result.total_particles, 100)
-  assert_true(result.settled_count + result.dead_count + result.lost_count <= 100)
+  assert_true(
+    result.settled_count + result.dead_count + result.lost_count <= 100,
+  )
 }

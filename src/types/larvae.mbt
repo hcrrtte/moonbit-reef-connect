@@ -1,4 +1,5 @@
-///| Biological life-history traits for pelagic coral larvae
+///|
+/// Biological life-history traits for pelagic coral larvae
 pub struct LarvalTraits {
   species_name : String
   pld_min_days : Double
@@ -8,7 +9,8 @@ pub struct LarvalTraits {
   competency_peak_days : Double
 } derive(Debug, Eq)
 
-///| Default construct larval traits for acropora corals
+///|
+/// Default construct larval traits for acropora corals
 pub fn LarvalTraits::acropora_default() -> LarvalTraits {
   {
     species_name: "Acropora millepora",
@@ -20,7 +22,8 @@ pub fn LarvalTraits::acropora_default() -> LarvalTraits {
   }
 }
 
-///| Default construct larval traits for broadcast spawning corals (e.g. Porites)
+///|
+/// Default construct larval traits for broadcast spawning corals (e.g. Porites)
 pub fn LarvalTraits::porites_default() -> LarvalTraits {
   {
     species_name: "Porites lutea",
@@ -32,10 +35,11 @@ pub fn LarvalTraits::porites_default() -> LarvalTraits {
   }
 }
 
-///| Computes cumulative survival rate after drifting for `age_days`
+///|
+/// Computes cumulative survival rate after drifting for `age_days`
 pub fn LarvalTraits::survival_rate(
   self : LarvalTraits,
-  age_days : Double
+  age_days : Double,
 ) -> Double {
   if age_days < 0.0 {
     1.0
@@ -52,10 +56,11 @@ pub fn LarvalTraits::survival_rate(
   }
 }
 
-///| Computes larval competency probability for settlement at age_days
+///|
+/// Computes larval competency probability for settlement at age_days
 pub fn LarvalTraits::competency_probability(
   self : LarvalTraits,
-  age_days : Double
+  age_days : Double,
 ) -> Double {
   if age_days < self.pld_min_days || age_days > self.pld_max_days {
     0.0

@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/cli"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/types",
+}
+
+// Values
+pub fn execute_cli_command(String) -> Unit
+
+pub fn generate_sample_paracel_reefs() -> Array[@types.ReefNode]
+
+pub fn run_full_analysis_report() -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+

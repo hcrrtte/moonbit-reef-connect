@@ -1,4 +1,5 @@
-///| Unit tests for MPA constraints, optimizers, and stress testing
+///|
+/// Unit tests for MPA constraints, optimizers, and stress testing
 test "mpa candidate evaluation and greedy optimizer" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -37,6 +38,7 @@ test "mpa candidate evaluation and greedy optimizer" {
   assert_true(res_greedy.fitness_score > 0.0)
 }
 
+///|
 test "genetic algorithm mpa optimization" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -72,6 +74,7 @@ test "genetic algorithm mpa optimization" {
   assert_true(res_ga.total_area_km2 <= 30.0)
 }
 
+///|
 test "network stress testing patch loss simulation" {
   let r1 = @types.ReefNode::new(
     id=1,

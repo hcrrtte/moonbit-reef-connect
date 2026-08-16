@@ -1,4 +1,5 @@
-///| Unit tests for dispersal matrices, sparse CSR, and hydro distance
+///|
+/// Unit tests for dispersal matrices, sparse CSR, and hydro distance
 test "dispersal matrix basic operations" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 0.4)
@@ -14,6 +15,7 @@ test "dispersal matrix basic operations" {
   assert_eq(norm.get(0, 1), 0.6)
 }
 
+///|
 test "matrix multiplication and power" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 0.5)
@@ -25,6 +27,7 @@ test "matrix multiplication and power" {
   assert_eq(p2.get(0, 0), 0.5)
 }
 
+///|
 test "sparse csr matrix conversion and multiply" {
   let mat = DispersalMatrix::new(3)
   mat.set(0, 1, 0.8)
@@ -48,6 +51,7 @@ test "sparse csr matrix conversion and multiply" {
   assert_true(@types.abs(y_t[0] - 2.7) < 0.000001)
 }
 
+///|
 test "hydro distance matrix computation" {
   let box = @types.BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = @types.FlowField::generate_coastal_jet(bounds=box, nx=10, ny=10)

@@ -1,23 +1,26 @@
-///| Optimizer for prioritizing Marine Protected Area network design
+///|
+/// Optimizer for prioritizing Marine Protected Area network design
 pub struct MPAOptimizer {
   reefs : Array[@types.ReefNode]
   mat : @matrix.DispersalMatrix
   constraints : MPAConstraints
 } derive(Debug, Eq)
 
-///| Creates an MPA optimizer
+///|
+/// Creates an MPA optimizer
 pub fn MPAOptimizer::new(
   reefs~ : Array[@types.ReefNode],
   mat~ : @matrix.DispersalMatrix,
-  constraints~ : MPAConstraints
+  constraints~ : MPAConstraints,
 ) -> MPAOptimizer {
   { reefs, mat, constraints }
 }
 
-///| Evaluates connectivity retention score for a given set of protected reef indices
+///|
+/// Evaluates connectivity retention score for a given set of protected reef indices
 pub fn MPAOptimizer::evaluate_portfolio_score(
   self : MPAOptimizer,
-  selected : Array[Int]
+  selected : Array[Int],
 ) -> Double {
   let n = self.reefs.length()
   let is_protected = Array::make(n, false)
@@ -51,7 +54,8 @@ pub fn MPAOptimizer::evaluate_portfolio_score(
   retained_flow - penalty
 }
 
-///| Executes Greedy Expansion MPA optimization
+///|
+/// Executes Greedy Expansion MPA optimization
 pub fn MPAOptimizer::optimize_greedy(self : MPAOptimizer) -> MPACandidateSet {
   let n = self.reefs.length()
   let selected = []
@@ -105,12 +109,13 @@ pub fn MPAOptimizer::optimize_greedy(self : MPAOptimizer) -> MPACandidateSet {
   )
 }
 
-///| Executes Genetic Algorithm (GA) heuristic solver for MPA selection
+///|
+/// Executes Genetic Algorithm (GA) heuristic solver for MPA selection
 pub fn MPAOptimizer::optimize_genetic(
   self : MPAOptimizer,
   pop_size? : Int = 30,
   generations? : Int = 50,
-  seed? : Int = 1234
+  seed? : Int = 1234,
 ) -> MPACandidateSet {
   let n = self.reefs.length()
   let rng = @simulation.RandomGen::new(seed)

@@ -1,8 +1,0 @@
-{
-  "import": [
-    "hcrrtte/moonbit-reef-connect/src/types",
-    "hcrrtte/moonbit-reef-connect/src/matrix",
-    "hcrrtte/moonbit-reef-connect/src/network",
-    "hcrrtte/moonbit-reef-connect/src/mpa"
-  ]
-}

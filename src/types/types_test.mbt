@@ -1,4 +1,5 @@
-///| Unit tests for spatial geometry and core types
+///|
+/// Unit tests for spatial geometry and core types
 test "point2d distance calculations" {
   let p1 = Point2D::new(110.0, 15.0)
   let p2 = Point2D::new(110.0, 16.0)
@@ -7,6 +8,7 @@ test "point2d distance calculations" {
   assert_true(d_km > 105.0 && d_km < 115.0)
 }
 
+///|
 test "bounding box containment" {
   let box = BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let inside = Point2D::new(110.0, 15.0)
@@ -20,6 +22,7 @@ test "bounding box containment" {
   assert_eq(center.y, 15.0)
 }
 
+///|
 test "vector operations" {
   let v1 = Vector2D::new(0.3, 0.4)
   assert_true(abs(v1.magnitude() - 0.5) < 0.000001)
@@ -33,6 +36,7 @@ test "vector operations" {
   assert_true(abs(v3.v - 1.2) < 0.000001)
 }
 
+///|
 test "reef node output and buffer" {
   let reef = ReefNode::new(
     id=1,
@@ -47,6 +51,7 @@ test "reef node output and buffer" {
   assert_true(reef.effective_larval_output() > 2000000.0)
 }
 
+///|
 test "larval traits survival and competency" {
   let traits = LarvalTraits::acropora_default()
   let surv_0 = traits.survival_rate(0.0)
@@ -62,6 +67,7 @@ test "larval traits survival and competency" {
   assert_true(comp_peak > 0.5)
 }
 
+///|
 test "flow field sampling" {
   let box = BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = FlowField::generate_coastal_jet(bounds=box, nx=10, ny=10)

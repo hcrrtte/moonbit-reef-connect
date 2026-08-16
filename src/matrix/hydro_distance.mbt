@@ -1,11 +1,13 @@
-///| Hydrodynamic oceanic distance and asymmetric dispersal resistance matrix
+///|
+/// Hydrodynamic oceanic distance and asymmetric dispersal resistance matrix
 pub struct HydroDistanceMatrix {
   num_reefs : Int
   distances_km : Array[Double]
   asymmetric_resistance : Array[Double]
 } derive(Debug, Eq)
 
-///| Creates empty hydro-distance matrix
+///|
+/// Creates empty hydro-distance matrix
 pub fn HydroDistanceMatrix::new(num_reefs : Int) -> HydroDistanceMatrix {
   let count = num_reefs * num_reefs
   {
@@ -15,11 +17,12 @@ pub fn HydroDistanceMatrix::new(num_reefs : Int) -> HydroDistanceMatrix {
   }
 }
 
-///| Gets geographic distance in km between reef i and reef j
+///|
+/// Gets geographic distance in km between reef i and reef j
 pub fn HydroDistanceMatrix::get_distance(
   self : HydroDistanceMatrix,
   i : Int,
-  j : Int
+  j : Int,
 ) -> Double {
   if i >= 0 && i < self.num_reefs && j >= 0 && j < self.num_reefs {
     self.distances_km[i * self.num_reefs + j]
@@ -28,11 +31,12 @@ pub fn HydroDistanceMatrix::get_distance(
   }
 }
 
-///| Gets effective dispersal resistance from reef i to reef j
+///|
+/// Gets effective dispersal resistance from reef i to reef j
 pub fn HydroDistanceMatrix::get_resistance(
   self : HydroDistanceMatrix,
   i : Int,
-  j : Int
+  j : Int,
 ) -> Double {
   if i >= 0 && i < self.num_reefs && j >= 0 && j < self.num_reefs {
     self.asymmetric_resistance[i * self.num_reefs + j]
@@ -41,10 +45,11 @@ pub fn HydroDistanceMatrix::get_resistance(
   }
 }
 
-///| Computes hydro-distance and directional resistance matrix for a set of reefs
+///|
+/// Computes hydro-distance and directional resistance matrix for a set of reefs
 pub fn HydroDistanceMatrix::compute(
   reefs : Array[@types.ReefNode],
-  flow : @types.FlowField
+  flow : @types.FlowField,
 ) -> HydroDistanceMatrix {
   let n = reefs.length()
   let mat = HydroDistanceMatrix::new(n)

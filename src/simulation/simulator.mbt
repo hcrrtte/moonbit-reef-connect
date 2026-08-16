@@ -1,25 +1,29 @@
-///| Configuration parameters for larval dispersal simulation
+///|
+/// Configuration parameters for larval dispersal simulation
 pub struct SimulationConfig {
   total_duration_days : Double
   dt_hours : Double
   particles_per_reef : Int
 } derive(Debug, Eq)
 
-///| Creates a new simulation config
+///|
+/// Creates a new simulation config
 pub fn SimulationConfig::new(
-  total_duration_days~ : Double = 30.0,
-  dt_hours~ : Double = 1.0,
-  particles_per_reef~ : Int = 500
+  total_duration_days? : Double = 30.0,
+  dt_hours? : Double = 1.0,
+  particles_per_reef? : Int = 500,
 ) -> SimulationConfig {
   { total_duration_days, dt_hours, particles_per_reef }
 }
 
-///| Default simulation config
+///|
+/// Default simulation config
 pub fn SimulationConfig::default() -> SimulationConfig {
   SimulationConfig::new()
 }
 
-///| Summary report of larval dispersal simulation run
+///|
+/// Summary report of larval dispersal simulation run
 pub struct SimulationResult {
   total_particles : Int
   settled_count : Int
@@ -29,14 +33,15 @@ pub struct SimulationResult {
   settled_counts : Array[Int]
 } derive(Debug, Eq)
 
-///| Creates simulation result
+///|
+/// Creates simulation result
 pub fn SimulationResult::new(
   total_particles~ : Int,
   settled_count~ : Int,
   dead_count~ : Int,
   lost_count~ : Int,
   num_reefs~ : Int,
-  settled_counts~ : Array[Int]
+  settled_counts~ : Array[Int],
 ) -> SimulationResult {
   {
     total_particles,
@@ -48,20 +53,25 @@ pub fn SimulationResult::new(
   }
 }
 
-///| Returns count of particles that drifted from source_id to dest_id
+///|
+/// Returns count of particles that drifted from source_id to dest_id
 pub fn SimulationResult::get_transition_count(
   self : SimulationResult,
   source_idx : Int,
-  dest_idx : Int
+  dest_idx : Int,
 ) -> Int {
-  if source_idx >= 0 && source_idx < self.num_reefs && dest_idx >= 0 && dest_idx < self.num_reefs {
+  if source_idx >= 0 &&
+    source_idx < self.num_reefs &&
+    dest_idx >= 0 &&
+    dest_idx < self.num_reefs {
     self.settled_counts[source_idx * self.num_reefs + dest_idx]
   } else {
     0
   }
 }
 
-///| Dispersal simulator for executing Monte Carlo particle trajectories
+///|
+/// Dispersal simulator for executing Monte Carlo particle trajectories
 pub struct DispersalSimulator {
   flow : @types.FlowField
   reefs : Array[@types.ReefNode]
@@ -69,20 +79,22 @@ pub struct DispersalSimulator {
   traits : @types.LarvalTraits
 } derive(Debug, Eq)
 
-///| Creates a new dispersal simulator
+///|
+/// Creates a new dispersal simulator
 pub fn DispersalSimulator::new(
   flow~ : @types.FlowField,
   reefs~ : Array[@types.ReefNode],
   config? : SimulationConfig = SimulationConfig::default(),
-  traits? : @types.LarvalTraits = @types.LarvalTraits::acropora_default()
+  traits? : @types.LarvalTraits = @types.LarvalTraits::acropora_default(),
 ) -> DispersalSimulator {
   { flow, reefs, config, traits }
 }
 
-///| Runs full Monte Carlo simulation across all reef release sites
+///|
+/// Runs full Monte Carlo simulation across all reef release sites
 pub fn DispersalSimulator::run(
   self : DispersalSimulator,
-  seed? : Int = 42
+  seed? : Int = 42,
 ) -> SimulationResult {
   let rng = RandomGen::new(seed)
   let engine = SettlementEngine::new(self.reefs)
