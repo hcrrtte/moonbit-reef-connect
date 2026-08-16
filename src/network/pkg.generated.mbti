@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/network"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/matrix",
+  "hcrrtte/moonbit-reef-connect/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compute_source_sink_ratio(Double, Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct CommunityResult {
+  node_community_map : Array[Int]
+  num_communities : Int
+  modularity_score : Double
+} derive(Eq, @debug.Debug)
+pub fn CommunityResult::new(node_community_map~ : Array[Int], num_communities~ : Int, modularity_score~ : Double) -> Self
+
+pub struct GraphEdge {
+  target_idx : Int
+  weight : Double
+  distance_km : Double
+} derive(Eq, @debug.Debug)
+pub fn GraphEdge::new(target_idx~ : Int, weight~ : Double, distance_km~ : Double) -> Self
+
+pub struct LouvainCommunityDetector {
+  graph : ReefGraph
+  mat : @matrix.DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn LouvainCommunityDetector::compute_modularity(Self, Array[Int]) -> Double
+pub fn LouvainCommunityDetector::detect_communities(Self, max_passes? : Int) -> CommunityResult
+pub fn LouvainCommunityDetector::new(graph~ : ReefGraph, mat~ : @matrix.DispersalMatrix) -> Self
+
+pub struct NetworkMetricsEngine {
+  graph : ReefGraph
+  mat : @matrix.DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn NetworkMetricsEngine::compute_node_metrics(Self, Int) -> NodeMetrics
+pub fn NetworkMetricsEngine::new(graph~ : ReefGraph, mat~ : @matrix.DispersalMatrix) -> Self
+
+pub struct NodeMetrics {
+  node_idx : Int
+  in_degree : Double
+  out_degree : Double
+  weighted_in_degree : Double
+  weighted_out_degree : Double
+  source_sink_ratio : Double
+  self_retention : Double
+  closeness_centrality : Double
+  betweenness_centrality : Double
+  stepping_stone_index : Double
+} derive(Eq, @debug.Debug)
+
+pub struct ReefGraph {
+  num_nodes : Int
+  reefs : Array[@types.ReefNode]
+  adj : Array[Array[GraphEdge]]
+} derive(Eq, @debug.Debug)
+pub fn ReefGraph::add_edge(Self, Int, Int, Double, Double) -> Unit
+pub fn ReefGraph::from_dispersal_matrix(Array[@types.ReefNode], @matrix.DispersalMatrix, threshold? : Double) -> Self
+pub fn ReefGraph::get_out_edges(Self, Int) -> Array[GraphEdge]
+pub fn ReefGraph::new(Array[@types.ReefNode]) -> Self
+
+// Type aliases
+
+// Traits
+

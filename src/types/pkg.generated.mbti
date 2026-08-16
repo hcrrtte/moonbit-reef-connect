@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/types"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn abs(Double) -> Double
+
+pub fn atan2(Double, Double) -> Double
+
+pub fn cos(Double) -> Double
+
+pub fn deg_to_rad(Double) -> Double
+
+pub fn exp(Double) -> Double
+
+pub fn rad_to_deg(Double) -> Double
+
+pub fn sin(Double) -> Double
+
+pub fn sqrt(Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct BoundingBox {
+  min_x : Double
+  min_y : Double
+  max_x : Double
+  max_y : Double
+} derive(Eq, @debug.Debug)
+pub fn BoundingBox::center(Self) -> Point2D
+pub fn BoundingBox::contains(Self, Point2D) -> Bool
+pub fn BoundingBox::expand(Self, Double) -> Self
+pub fn BoundingBox::new(Double, Double, Double, Double) -> Self
+
+pub struct FlowField {
+  bounds : BoundingBox
+  nx : Int
+  ny : Int
+  u_grid : Array[Double]
+  v_grid : Array[Double]
+  diffusion_coeff : Double
+} derive(Eq, @debug.Debug)
+pub fn FlowField::generate_coastal_jet(bounds~ : BoundingBox, nx~ : Int, ny~ : Int, jet_speed? : Double) -> Self
+pub fn FlowField::new(bounds~ : BoundingBox, nx~ : Int, ny~ : Int, diffusion_coeff? : Double) -> Self
+pub fn FlowField::sample_velocity(Self, Point2D) -> Vector2D
+pub fn FlowField::set_velocity(Self, Int, Int, Vector2D) -> Unit
+
+pub struct LarvalTraits {
+  species_name : String
+  pld_min_days : Double
+  pld_max_days : Double
+  daily_mortality_rate : Double
+  swim_speed_m_s : Double
+  competency_peak_days : Double
+} derive(Eq, @debug.Debug)
+pub fn LarvalTraits::acropora_default() -> Self
+pub fn LarvalTraits::competency_probability(Self, Double) -> Double
+pub fn LarvalTraits::porites_default() -> Self
+pub fn LarvalTraits::survival_rate(Self, Double) -> Double
+
+pub struct Point2D {
+  x : Double
+  y : Double
+} derive(Eq, @debug.Debug)
+pub fn Point2D::euclidean_distance(Self, Self) -> Double
+pub fn Point2D::haversine_distance(Self, Self) -> Double
+pub fn Point2D::new(Double, Double) -> Self
+
+pub struct ReefNode {
+  id : Int
+  name : String
+  location : Point2D
+  area_km2 : Double
+  carrying_capacity : Double
+  habitat_quality : Double
+  substrate_type : String
+  larval_production : Double
+  is_mpa : Bool
+  buffer_radius_km : Double
+} derive(Eq, @debug.Debug)
+pub fn ReefNode::contains_location(Self, Point2D) -> Bool
+pub fn ReefNode::distance_to(Self, Self) -> Double
+pub fn ReefNode::effective_larval_output(Self) -> Double
+pub fn ReefNode::new(id~ : Int, name~ : String, location~ : Point2D, area_km2~ : Double, carrying_capacity? : Double, habitat_quality? : Double, substrate_type? : String, larval_production? : Double, is_mpa? : Bool, buffer_radius_km? : Double) -> Self
+
+pub struct ReleaseEvent {
+  event_id : Int
+  source_reef_id : Int
+  start_time_hours : Double
+  particle_count : Int
+  larval_traits : LarvalTraits
+} derive(Eq, @debug.Debug)
+pub fn ReleaseEvent::new(event_id~ : Int, source_reef_id~ : Int, start_time_hours? : Double, particle_count? : Int, larval_traits? : LarvalTraits) -> Self
+
+pub struct Vector2D {
+  u : Double
+  v : Double
+} derive(Eq, @debug.Debug)
+pub fn Vector2D::add(Self, Self) -> Self
+pub fn Vector2D::angle(Self) -> Double
+pub fn Vector2D::magnitude(Self) -> Double
+pub fn Vector2D::new(Double, Double) -> Self
+pub fn Vector2D::scale(Self, Double) -> Self
+
+// Type aliases
+
+// Traits
+

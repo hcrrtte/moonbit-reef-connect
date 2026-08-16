@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/io"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/matrix",
+  "hcrrtte/moonbit-reef-connect/src/mpa",
+  "hcrrtte/moonbit-reef-connect/src/network",
+  "hcrrtte/moonbit-reef-connect/src/types",
+}
+
+// Values
+pub fn double_to_string(Double) -> String
+
+pub fn export_matrix_csv(@matrix.DispersalMatrix) -> String
+
+pub fn export_matrix_json(@matrix.DispersalMatrix) -> String
+
+pub fn export_metrics_csv(Array[@network.NodeMetrics]) -> String
+
+pub fn export_reefs_json(Array[@types.ReefNode]) -> String
+
+pub fn generate_executive_report(Array[@types.ReefNode], @matrix.DispersalMatrix, @mpa.MPACandidateSet, @mpa.NetworkStressReport) -> String
+
+pub fn int_to_string(Int) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+

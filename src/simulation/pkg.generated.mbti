@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/simulation"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn ln_or_approx(Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct DispersalSimulator {
+  flow : @types.FlowField
+  reefs : Array[@types.ReefNode]
+  config : SimulationConfig
+  traits : @types.LarvalTraits
+} derive(Eq, @debug.Debug)
+pub fn DispersalSimulator::new(flow~ : @types.FlowField, reefs~ : Array[@types.ReefNode], config? : SimulationConfig, traits? : @types.LarvalTraits) -> Self
+pub fn DispersalSimulator::run(Self, seed? : Int) -> SimulationResult
+
+pub struct Particle {
+  id : Int
+  source_reef_id : Int
+  mut location : @types.Point2D
+  mut age_hours : Double
+  mut state : ParticleState
+  traits : @types.LarvalTraits
+} derive(Eq, @debug.Debug)
+pub fn Particle::get_age_hours(Self) -> Double
+pub fn Particle::get_location(Self) -> @types.Point2D
+pub fn Particle::get_state(Self) -> ParticleState
+pub fn Particle::new(id~ : Int, source_reef_id~ : Int, location~ : @types.Point2D, traits~ : @types.LarvalTraits) -> Self
+pub fn Particle::set_age_hours(Self, Double) -> Unit
+pub fn Particle::set_state(Self, ParticleState) -> Unit
+pub fn Particle::step_rk4(Self, @types.FlowField, Double, RandomGen) -> Unit
+
+pub enum ParticleState {
+  Drifting
+  Competent
+  Settled(Int)
+  Dead
+  OutOfBounds
+} derive(Eq, @debug.Debug)
+
+pub struct RandomGen {
+  mut seed : Int
+} derive(Eq, @debug.Debug)
+pub fn RandomGen::new(Int) -> Self
+pub fn RandomGen::next_double(Self) -> Double
+pub fn RandomGen::next_gaussian(Self) -> Double
+pub fn RandomGen::next_int(Self) -> Int
+
+pub struct SettlementEngine {
+  reefs : Array[@types.ReefNode]
+} derive(Eq, @debug.Debug)
+pub fn SettlementEngine::evaluate(Self, Particle, RandomGen) -> Unit
+pub fn SettlementEngine::new(Array[@types.ReefNode]) -> Self
+
+pub struct SimulationConfig {
+  total_duration_days : Double
+  dt_hours : Double
+  particles_per_reef : Int
+} derive(Eq, @debug.Debug)
+pub fn SimulationConfig::default() -> Self
+pub fn SimulationConfig::new(total_duration_days? : Double, dt_hours? : Double, particles_per_reef? : Int) -> Self
+
+pub struct SimulationResult {
+  total_particles : Int
+  settled_count : Int
+  dead_count : Int
+  lost_count : Int
+  num_reefs : Int
+  settled_counts : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn SimulationResult::get_transition_count(Self, Int, Int) -> Int
+pub fn SimulationResult::new(total_particles~ : Int, settled_count~ : Int, dead_count~ : Int, lost_count~ : Int, num_reefs~ : Int, settled_counts~ : Array[Int]) -> Self
+
+// Type aliases
+
+// Traits
+

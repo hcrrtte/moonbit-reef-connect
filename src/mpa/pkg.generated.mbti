@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/mpa"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/matrix",
+  "hcrrtte/moonbit-reef-connect/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MPACandidateSet {
+  selected_node_indices : Array[Int]
+  total_area_km2 : Double
+  network_retention_score : Double
+  fitness_score : Double
+} derive(Eq, @debug.Debug)
+pub fn MPACandidateSet::new(selected_node_indices~ : Array[Int], total_area_km2~ : Double, network_retention_score~ : Double, fitness_score~ : Double) -> Self
+
+pub struct MPAConstraints {
+  max_protected_area_km2 : Double
+  target_num_mpas : Int
+  min_network_coverage : Double
+} derive(Eq, @debug.Debug)
+pub fn MPAConstraints::new(max_protected_area_km2? : Double, target_num_mpas? : Int, min_network_coverage? : Double) -> Self
+
+pub struct MPAOptimizer {
+  reefs : Array[@types.ReefNode]
+  mat : @matrix.DispersalMatrix
+  constraints : MPAConstraints
+} derive(Eq, @debug.Debug)
+pub fn MPAOptimizer::evaluate_portfolio_score(Self, Array[Int]) -> Double
+pub fn MPAOptimizer::new(reefs~ : Array[@types.ReefNode], mat~ : @matrix.DispersalMatrix, constraints~ : MPAConstraints) -> Self
+pub fn MPAOptimizer::optimize_genetic(Self, pop_size? : Int, generations? : Int, seed? : Int) -> MPACandidateSet
+pub fn MPAOptimizer::optimize_greedy(Self) -> MPACandidateSet
+
+pub struct NetworkStressReport {
+  baseline_connectivity : Double
+  disturbed_connectivity : Double
+  retention_ratio : Double
+  critical_vulnerable_nodes : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn NetworkStressReport::new(baseline_connectivity~ : Double, disturbed_connectivity~ : Double, retention_ratio~ : Double, critical_vulnerable_nodes~ : Array[Int]) -> Self
+
+pub struct NetworkStressTester {
+  reefs : Array[@types.ReefNode]
+  mat : @matrix.DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn NetworkStressTester::new(reefs~ : Array[@types.ReefNode], mat~ : @matrix.DispersalMatrix) -> Self
+pub fn NetworkStressTester::simulate_patch_loss(Self, Array[Int]) -> NetworkStressReport
+pub fn NetworkStressTester::total_network_flux(@matrix.DispersalMatrix) -> Double
+
+// Type aliases
+
+// Traits
+

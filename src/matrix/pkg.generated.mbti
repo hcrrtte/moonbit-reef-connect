@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hcrrtte/moonbit-reef-connect/src/matrix"
+
+import {
+  "hcrrtte/moonbit-reef-connect/src/simulation",
+  "hcrrtte/moonbit-reef-connect/src/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DispersalMatrix {
+  num_reefs : Int
+  values : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn DispersalMatrix::dominant_eigenvalue(Self, max_iter? : Int) -> Double
+pub fn DispersalMatrix::from_simulation_result(@simulation.SimulationResult, Int) -> Self
+pub fn DispersalMatrix::get(Self, Int, Int) -> Double
+pub fn DispersalMatrix::local_recruitment(Self, Int) -> Double
+pub fn DispersalMatrix::multiply(Self, Self) -> Self
+pub fn DispersalMatrix::new(Int) -> Self
+pub fn DispersalMatrix::power(Self, Int) -> Self
+pub fn DispersalMatrix::row_normalize(Self) -> Self
+pub fn DispersalMatrix::self_retention(Self, Int) -> Double
+pub fn DispersalMatrix::set(Self, Int, Int, Double) -> Unit
+
+pub struct HydroDistanceMatrix {
+  num_reefs : Int
+  distances_km : Array[Double]
+  asymmetric_resistance : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn HydroDistanceMatrix::compute(Array[@types.ReefNode], @types.FlowField) -> Self
+pub fn HydroDistanceMatrix::get_distance(Self, Int, Int) -> Double
+pub fn HydroDistanceMatrix::get_resistance(Self, Int, Int) -> Double
+pub fn HydroDistanceMatrix::new(Int) -> Self
+
+pub struct SparseCSR {
+  num_rows : Int
+  num_cols : Int
+  row_ptr : Array[Int]
+  col_indices : Array[Int]
+  values : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn SparseCSR::empty(Int, Int) -> Self
+pub fn SparseCSR::from_dense(DispersalMatrix, threshold? : Double) -> Self
+pub fn SparseCSR::multiply_vector(Self, Array[Double]) -> Array[Double]
+pub fn SparseCSR::transpose(Self) -> Self
+
+// Type aliases
+
+// Traits
+
