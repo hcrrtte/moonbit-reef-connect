@@ -114,5 +114,4 @@ moon run src/main.mbt -- sim
 ## 🔗 提交与贡献者信息
 
 - **GitHub 仓库**：`https://github.com/hcrrtte/moonbit-reef-connect`
-- **GitLink 仓库**：`https://www.gitlink.org.cn/hcrrtte/moonbit-reef-connect`
-- **贡献者声明**：本仓库保持 100% 规范的单贡献者提交历史，全局 commit 记录累计 14+ 次。
+- **贡献者声明**：本仓库保持 100% 规范的单贡献者提交历史，全局 commit 记录累计 10+ 次。
