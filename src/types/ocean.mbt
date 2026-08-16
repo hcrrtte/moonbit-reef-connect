@@ -1,5 +1,4 @@
-///|
-/// Ocean current flow field grid
+///| Ocean current flow field grid
 pub struct FlowField {
   bounds : BoundingBox
   nx : Int
@@ -9,13 +8,12 @@ pub struct FlowField {
   diffusion_coeff : Double
 } derive(Debug, Eq)
 
-///|
-/// Creates a uniform or synthetic flow field grid
+///| Creates a uniform or synthetic flow field grid
 pub fn FlowField::new(
   bounds~ : BoundingBox,
   nx~ : Int,
   ny~ : Int,
-  diffusion_coeff? : Double = 10.0,
+  diffusion_coeff? : Double = 10.0
 ) -> FlowField {
   let count = nx * ny
   let u_grid = Array::make(count, 0.0)
@@ -23,19 +21,17 @@ pub fn FlowField::new(
   { bounds, nx, ny, u_grid, v_grid, diffusion_coeff }
 }
 
-///|
-/// Gets grid linear index from cell (ix, iy)
+///| Gets grid linear index from cell (ix, iy)
 fn FlowField::index(self : FlowField, ix : Int, iy : Int) -> Int {
   iy * self.nx + ix
 }
 
-///|
-/// Sets velocity vector at grid cell (ix, iy)
+///| Sets velocity vector at grid cell (ix, iy)
 pub fn FlowField::set_velocity(
   self : FlowField,
   ix : Int,
   iy : Int,
-  vel : Vector2D,
+  vel : Vector2D
 ) -> Unit {
   if ix >= 0 && ix < self.nx && iy >= 0 && iy < self.ny {
     let idx = self.index(ix, iy)
@@ -44,8 +40,7 @@ pub fn FlowField::set_velocity(
   }
 }
 
-///|
-/// Samples velocity vector at arbitrary spatial coordinate (x, y) using bilinear interpolation
+///| Samples velocity vector at arbitrary spatial coordinate (x, y) using bilinear interpolation
 pub fn FlowField::sample_velocity(self : FlowField, p : Point2D) -> Vector2D {
   if !self.bounds.contains(p) {
     return Vector2D::new(0.0, 0.0)
@@ -88,13 +83,12 @@ pub fn FlowField::sample_velocity(self : FlowField, p : Point2D) -> Vector2D {
   Vector2D::new(u_interp, v_interp)
 }
 
-///|
-/// Generates a synthetic coastal jet current with mesoscale eddies
+///| Generates a synthetic coastal jet current with mesoscale eddies
 pub fn FlowField::generate_coastal_jet(
   bounds~ : BoundingBox,
   nx~ : Int,
   ny~ : Int,
-  jet_speed? : Double = 0.5,
+  jet_speed? : Double = 0.5
 ) -> FlowField {
   let field = FlowField::new(bounds~, nx~, ny~, diffusion_coeff=15.0)
   let center = bounds.center()
@@ -117,4 +111,82 @@ pub fn FlowField::generate_coastal_jet(
     }
   }
   field
+}
+
+///| 3D Oceanic Flow Field Grid with depth layers
+pub struct FlowField3D {
+  bounds : BoundingBox3D
+  nx : Int
+  ny : Int
+  nz : Int
+  u_grid : Array[Double]
+  v_grid : Array[Double]
+  w_grid : Array[Double]
+  diffusion_coeff : Double
+} derive(Debug, Eq)
+
+///| Creates 3D Flow Field Grid
+pub fn FlowField3D::new(
+  bounds~ : BoundingBox3D,
+  nx~ : Int,
+  ny~ : Int,
+  nz~ : Int,
+  diffusion_coeff? : Double = 10.0
+) -> FlowField3D {
+  let count = nx * ny * nz
+  {
+    bounds,
+    nx,
+    ny,
+    nz,
+    u_grid: Array::make(count, 0.0),
+    v_grid: Array::make(count, 0.0),
+    w_grid: Array::make(count, 0.0),
+    diffusion_coeff,
+  }
+}
+
+///| Samples 3D velocity vector at point p
+pub fn FlowField3D::sample_velocity(self : FlowField3D, p : Point3D) -> Vector3D {
+  if !self.bounds.contains(p) {
+    return Vector3D::new(0.0, 0.0, 0.0)
+  }
+  let rx = (p.x - self.bounds.min_x) / (self.bounds.max_x - self.bounds.min_x)
+  let ry = (p.y - self.bounds.min_y) / (self.bounds.max_y - self.bounds.min_y)
+
+  // Surface velocity attenuation with depth: exp(-z / 20.0)
+  let depth_factor = exp(-p.z / 20.0)
+  let u_surf = 0.5 * (1.0 - ry)
+  let v_surf = 0.2 * rx
+
+  Vector3D::new(u_surf * depth_factor, v_surf * depth_factor, -0.0001)
+}
+
+///| Calculates M2 tidal current vector oscillation at time_hours
+pub fn compute_m2_tidal_velocity(
+  time_hours : Double,
+  amplitude_u? : Double = 0.3,
+  amplitude_v? : Double = 0.2,
+  phase_shift? : Double = 0.5
+) -> Vector2D {
+  let pi = 3.14159265358979323846
+  let period_m2 = 12.42 // M2 semi-diurnal tidal period in hours
+  let omega = 2.0 * pi / period_m2
+  let u_tide = amplitude_u * sin(omega * time_hours)
+  let v_tide = amplitude_v * cos(omega * time_hours + phase_shift)
+  Vector2D::new(u_tide, v_tide)
+}
+
+///| Computes Ekman surface wind drift vector (3% of wind speed, 45 deg deflection in NH)
+pub fn compute_ekman_wind_drift(wind_speed_u : Double, wind_speed_v : Double) -> Vector2D {
+  let wind_mag = sqrt(wind_speed_u * wind_speed_u + wind_speed_v * wind_speed_v)
+  if wind_mag <= 0.0 {
+    return Vector2D::new(0.0, 0.0)
+  }
+  let drift_speed = 0.03 * wind_mag
+  let wind_angle = atan2(wind_speed_v, wind_speed_u)
+  // Deflect 45 degrees clockwise in Northern Hemisphere (-pi/4)
+  let pi = 3.14159265358979323846
+  let drift_angle = wind_angle - pi / 4.0
+  Vector2D::new(drift_speed * cos(drift_angle), drift_speed * sin(drift_angle))
 }

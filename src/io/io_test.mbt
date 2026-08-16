@@ -1,5 +1,4 @@
-///|
-/// Unit tests for JSON/CSV export and executive report generator
+///| Unit tests for JSON/CSV/GeoJSON/HTML export and executive report generator
 test "json and csv export for reefs and matrix" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -22,10 +21,15 @@ test "json and csv export for reefs and matrix" {
 
   let csv_str = export_matrix_csv(mat)
   assert_true(csv_str.length() > 0)
+
+  let geojson_str = export_reefs_geojson([r1, r2])
+  assert_true(geojson_str.length() > 0)
+
+  let network_geojson = export_network_geojson([r1, r2], mat)
+  assert_true(network_geojson.length() > 0)
 }
 
-///|
-test "executive report generation" {
+test "executive report and html dashboard generation" {
   let r1 = @types.ReefNode::new(
     id=1,
     name="Paracel A",
@@ -51,4 +55,7 @@ test "executive report generation" {
 
   let report = generate_executive_report([r1], mat, mpa_set, stress)
   assert_true(report.length() > 100)
+
+  let html_dash = generate_html_dashboard([r1], mat, mpa_set)
+  assert_true(html_dash.length() > 200)
 }

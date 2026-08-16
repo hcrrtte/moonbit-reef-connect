@@ -10,9 +10,18 @@ import {
 // Values
 pub fn compute_source_sink_ratio(Double, Double) -> Double
 
+pub fn extract_bipartite_projection(@matrix.DispersalMatrix, Array[Int], Array[Int]) -> BipartiteReefProjection
+
 // Errors
 
 // Types and methods
+pub struct BipartiteReefProjection {
+  source_nodes : Array[Int]
+  sink_nodes : Array[Int]
+  bipartite_matrix : @matrix.DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn BipartiteReefProjection::new(source_nodes~ : Array[Int], sink_nodes~ : Array[Int], bipartite_matrix~ : @matrix.DispersalMatrix) -> Self
+
 pub struct CommunityResult {
   node_community_map : Array[Int]
   num_communities : Int
@@ -27,6 +36,12 @@ pub struct GraphEdge {
 } derive(Eq, @debug.Debug)
 pub fn GraphEdge::new(target_idx~ : Int, weight~ : Double, distance_km~ : Double) -> Self
 
+pub struct HITSResult {
+  hub_scores : Array[Double]
+  authority_scores : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn HITSResult::new(hub_scores~ : Array[Double], authority_scores~ : Array[Double]) -> Self
+
 pub struct LouvainCommunityDetector {
   graph : ReefGraph
   mat : @matrix.DispersalMatrix
@@ -35,11 +50,25 @@ pub fn LouvainCommunityDetector::compute_modularity(Self, Array[Int]) -> Double
 pub fn LouvainCommunityDetector::detect_communities(Self, max_passes? : Int) -> CommunityResult
 pub fn LouvainCommunityDetector::new(graph~ : ReefGraph, mat~ : @matrix.DispersalMatrix) -> Self
 
+pub struct MaxFlowResult {
+  source_idx : Int
+  sink_idx : Int
+  max_flow : Double
+  min_cut_edges : Array[(Int, Int)]
+} derive(Eq, @debug.Debug)
+pub fn MaxFlowResult::new(source_idx~ : Int, sink_idx~ : Int, max_flow~ : Double, min_cut_edges~ : Array[(Int, Int)]) -> Self
+
 pub struct NetworkMetricsEngine {
   graph : ReefGraph
   mat : @matrix.DispersalMatrix
 } derive(Eq, @debug.Debug)
+pub fn NetworkMetricsEngine::compute_clustering_coefficient(Self, Int) -> Double
+pub fn NetworkMetricsEngine::compute_eigenvector_centrality(Self, max_iter? : Int) -> Array[Double]
+pub fn NetworkMetricsEngine::compute_floyd_warshall_distances(Self) -> @matrix.DispersalMatrix
+pub fn NetworkMetricsEngine::compute_hits_centrality(Self, max_iter? : Int) -> HITSResult
+pub fn NetworkMetricsEngine::compute_max_flow(Self, Int, Int) -> MaxFlowResult
 pub fn NetworkMetricsEngine::compute_node_metrics(Self, Int) -> NodeMetrics
+pub fn NetworkMetricsEngine::compute_pagerank(Self, damping_factor? : Double, max_iter? : Int) -> Array[Double]
 pub fn NetworkMetricsEngine::new(graph~ : ReefGraph, mat~ : @matrix.DispersalMatrix) -> Self
 
 pub struct NodeMetrics {
@@ -53,6 +82,7 @@ pub struct NodeMetrics {
   closeness_centrality : Double
   betweenness_centrality : Double
   stepping_stone_index : Double
+  pagerank_centrality : Double
 } derive(Eq, @debug.Debug)
 
 pub struct ReefGraph {

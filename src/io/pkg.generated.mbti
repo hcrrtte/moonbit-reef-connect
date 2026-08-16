@@ -17,9 +17,15 @@ pub fn export_matrix_json(@matrix.DispersalMatrix) -> String
 
 pub fn export_metrics_csv(Array[@network.NodeMetrics]) -> String
 
+pub fn export_network_geojson(Array[@types.ReefNode], @matrix.DispersalMatrix, min_weight? : Double) -> String
+
+pub fn export_reefs_geojson(Array[@types.ReefNode]) -> String
+
 pub fn export_reefs_json(Array[@types.ReefNode]) -> String
 
 pub fn generate_executive_report(Array[@types.ReefNode], @matrix.DispersalMatrix, @mpa.MPACandidateSet, @mpa.NetworkStressReport) -> String
+
+pub fn generate_html_dashboard(Array[@types.ReefNode], @matrix.DispersalMatrix, @mpa.MPACandidateSet) -> String
 
 pub fn int_to_string(Int) -> String
 

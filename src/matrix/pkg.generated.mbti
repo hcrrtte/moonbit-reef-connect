@@ -8,6 +8,17 @@ import {
 }
 
 // Values
+pub fn compute_absorbing_markov_chain(DispersalMatrix, Array[Int]) -> MarkovChainResult
+
+pub fn compute_jacobi_eigensystem(DispersalMatrix, max_iter? : Int, tolerance? : Double) -> EigenSystemResult
+
+pub fn compute_lu_decomposition(DispersalMatrix) -> LUDecompositionResult
+
+pub fn compute_matrix_inverse(DispersalMatrix) -> DispersalMatrix
+
+pub fn compute_qr_decomposition(DispersalMatrix) -> QRDecompositionResult
+
+pub fn solve_linear_system_lu(LUDecompositionResult, Array[Double]) -> Array[Double]
 
 // Errors
 
@@ -16,6 +27,7 @@ pub struct DispersalMatrix {
   num_reefs : Int
   values : Array[Double]
 } derive(Eq, @debug.Debug)
+pub fn DispersalMatrix::connectivity_entropy(Self, Int) -> Double
 pub fn DispersalMatrix::dominant_eigenvalue(Self, max_iter? : Int) -> Double
 pub fn DispersalMatrix::from_simulation_result(@simulation.SimulationResult, Int) -> Self
 pub fn DispersalMatrix::get(Self, Int, Int) -> Double
@@ -27,6 +39,12 @@ pub fn DispersalMatrix::row_normalize(Self) -> Self
 pub fn DispersalMatrix::self_retention(Self, Int) -> Double
 pub fn DispersalMatrix::set(Self, Int, Int, Double) -> Unit
 
+pub struct EigenSystemResult {
+  eigenvalues : Array[Double]
+  eigenvectors : DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn EigenSystemResult::new(eigenvalues~ : Array[Double], eigenvectors~ : DispersalMatrix) -> Self
+
 pub struct HydroDistanceMatrix {
   num_reefs : Int
   distances_km : Array[Double]
@@ -36,6 +54,26 @@ pub fn HydroDistanceMatrix::compute(Array[@types.ReefNode], @types.FlowField) ->
 pub fn HydroDistanceMatrix::get_distance(Self, Int, Int) -> Double
 pub fn HydroDistanceMatrix::get_resistance(Self, Int, Int) -> Double
 pub fn HydroDistanceMatrix::new(Int) -> Self
+
+pub struct LUDecompositionResult {
+  l : DispersalMatrix
+  u : DispersalMatrix
+  pivot_indices : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn LUDecompositionResult::new(l~ : DispersalMatrix, u~ : DispersalMatrix, pivot_indices~ : Array[Int]) -> Self
+
+pub struct MarkovChainResult {
+  fundamental_matrix : DispersalMatrix
+  absorption_probabilities : DispersalMatrix
+  mean_first_passage_time : DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn MarkovChainResult::new(fundamental_matrix~ : DispersalMatrix, absorption_probabilities~ : DispersalMatrix, mean_first_passage_time~ : DispersalMatrix) -> Self
+
+pub struct QRDecompositionResult {
+  q : DispersalMatrix
+  r : DispersalMatrix
+} derive(Eq, @debug.Debug)
+pub fn QRDecompositionResult::new(q~ : DispersalMatrix, r~ : DispersalMatrix) -> Self
 
 pub struct SparseCSR {
   num_rows : Int

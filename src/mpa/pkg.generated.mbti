@@ -53,6 +53,15 @@ pub fn NetworkStressTester::new(reefs~ : Array[@types.ReefNode], mat~ : @matrix.
 pub fn NetworkStressTester::simulate_patch_loss(Self, Array[Int]) -> NetworkStressReport
 pub fn NetworkStressTester::total_network_flux(@matrix.DispersalMatrix) -> Double
 
+pub struct SimulatedAnnealingOptimizer {
+  optimizer : MPAOptimizer
+  initial_temp : Double
+  cooling_rate : Double
+  max_iterations : Int
+} derive(Eq, @debug.Debug)
+pub fn SimulatedAnnealingOptimizer::new(optimizer~ : MPAOptimizer, initial_temp? : Double, cooling_rate? : Double, max_iterations? : Int) -> Self
+pub fn SimulatedAnnealingOptimizer::optimize(Self, seed? : Int) -> MPACandidateSet
+
 // Type aliases
 
 // Traits

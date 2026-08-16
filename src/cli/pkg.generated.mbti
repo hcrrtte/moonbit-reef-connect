@@ -10,6 +10,8 @@ pub fn execute_cli_command(String) -> Unit
 
 pub fn generate_sample_paracel_reefs() -> Array[@types.ReefNode]
 
+pub fn generate_sample_spratly_reefs() -> Array[@types.ReefNode]
+
 pub fn run_full_analysis_report() -> String
 
 // Errors

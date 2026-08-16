@@ -10,11 +10,23 @@ pub fn abs(Double) -> Double
 
 pub fn atan2(Double, Double) -> Double
 
+pub fn compute_ekman_wind_drift(Double, Double) -> Vector2D
+
+pub fn compute_m2_tidal_velocity(Double, amplitude_u? : Double, amplitude_v? : Double, phase_shift? : Double) -> Vector2D
+
+pub fn convert_lat_lon_to_utm(Point2D) -> UTMCoordinate
+
 pub fn cos(Double) -> Double
 
 pub fn deg_to_rad(Double) -> Double
 
 pub fn exp(Double) -> Double
+
+pub fn ln(Double) -> Double
+
+pub fn log10(Double) -> Double
+
+pub fn pow(Double, Double) -> Double
 
 pub fn rad_to_deg(Double) -> Double
 
@@ -36,6 +48,25 @@ pub fn BoundingBox::contains(Self, Point2D) -> Bool
 pub fn BoundingBox::expand(Self, Double) -> Self
 pub fn BoundingBox::new(Double, Double, Double, Double) -> Self
 
+pub struct BoundingBox3D {
+  min_x : Double
+  min_y : Double
+  min_z : Double
+  max_x : Double
+  max_y : Double
+  max_z : Double
+} derive(Eq, @debug.Debug)
+pub fn BoundingBox3D::contains(Self, Point3D) -> Bool
+pub fn BoundingBox3D::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub enum DevelopmentalStage {
+  Embryo
+  EarlyPlanula
+  LatePlanula
+  CompetentPlanula
+  SettledPolyp
+} derive(Eq, @debug.Debug)
+
 pub struct FlowField {
   bounds : BoundingBox
   nx : Int
@@ -49,6 +80,19 @@ pub fn FlowField::new(bounds~ : BoundingBox, nx~ : Int, ny~ : Int, diffusion_coe
 pub fn FlowField::sample_velocity(Self, Point2D) -> Vector2D
 pub fn FlowField::set_velocity(Self, Int, Int, Vector2D) -> Unit
 
+pub struct FlowField3D {
+  bounds : BoundingBox3D
+  nx : Int
+  ny : Int
+  nz : Int
+  u_grid : Array[Double]
+  v_grid : Array[Double]
+  w_grid : Array[Double]
+  diffusion_coeff : Double
+} derive(Eq, @debug.Debug)
+pub fn FlowField3D::new(bounds~ : BoundingBox3D, nx~ : Int, ny~ : Int, nz~ : Int, diffusion_coeff? : Double) -> Self
+pub fn FlowField3D::sample_velocity(Self, Point3D) -> Vector3D
+
 pub struct LarvalTraits {
   species_name : String
   pld_min_days : Double
@@ -56,11 +100,16 @@ pub struct LarvalTraits {
   daily_mortality_rate : Double
   swim_speed_m_s : Double
   competency_peak_days : Double
+  vertical_migration_depth_m : Double
+  thermal_optimum_celsius : Double
+  thermal_tolerance_range : Double
 } derive(Eq, @debug.Debug)
 pub fn LarvalTraits::acropora_default() -> Self
 pub fn LarvalTraits::competency_probability(Self, Double) -> Double
+pub fn LarvalTraits::get_developmental_stage(Self, Double, is_settled? : Bool) -> DevelopmentalStage
 pub fn LarvalTraits::porites_default() -> Self
-pub fn LarvalTraits::survival_rate(Self, Double) -> Double
+pub fn LarvalTraits::survival_rate(Self, Double, ambient_temp_celsius? : Double) -> Double
+pub fn LarvalTraits::target_dvm_depth(Self, Double) -> Double
 
 pub struct Point2D {
   x : Double
@@ -69,6 +118,15 @@ pub struct Point2D {
 pub fn Point2D::euclidean_distance(Self, Self) -> Double
 pub fn Point2D::haversine_distance(Self, Self) -> Double
 pub fn Point2D::new(Double, Double) -> Self
+
+pub struct Point3D {
+  x : Double
+  y : Double
+  z : Double
+} derive(Eq, @debug.Debug)
+pub fn Point3D::euclidean_distance(Self, Self) -> Double
+pub fn Point3D::new(Double, Double, Double) -> Self
+pub fn Point3D::to_2d(Self) -> Point2D
 
 pub struct ReefNode {
   id : Int
@@ -81,11 +139,15 @@ pub struct ReefNode {
   larval_production : Double
   is_mpa : Bool
   buffer_radius_km : Double
+  substrate : SubstrateComposition
+  degree_heating_weeks : Double
 } derive(Eq, @debug.Debug)
+pub fn ReefNode::beverton_holt_recruitment(Self, Double, alpha? : Double, beta? : Double) -> Double
 pub fn ReefNode::contains_location(Self, Point2D) -> Bool
 pub fn ReefNode::distance_to(Self, Self) -> Double
 pub fn ReefNode::effective_larval_output(Self) -> Double
-pub fn ReefNode::new(id~ : Int, name~ : String, location~ : Point2D, area_km2~ : Double, carrying_capacity? : Double, habitat_quality? : Double, substrate_type? : String, larval_production? : Double, is_mpa? : Bool, buffer_radius_km? : Double) -> Self
+pub fn ReefNode::new(id~ : Int, name~ : String, location~ : Point2D, area_km2~ : Double, carrying_capacity? : Double, habitat_quality? : Double, substrate_type? : String, larval_production? : Double, is_mpa? : Bool, buffer_radius_km? : Double, substrate? : SubstrateComposition, degree_heating_weeks? : Double) -> Self
+pub fn ReefNode::ricker_recruitment(Self, Double, r? : Double) -> Double
 
 pub struct ReleaseEvent {
   event_id : Int
@@ -96,15 +158,64 @@ pub struct ReleaseEvent {
 } derive(Eq, @debug.Debug)
 pub fn ReleaseEvent::new(event_id~ : Int, source_reef_id~ : Int, start_time_hours? : Double, particle_count? : Int, larval_traits? : LarvalTraits) -> Self
 
+pub struct SpatialHashGrid2D {
+  cell_size : Double
+  bounds : BoundingBox
+  nx : Int
+  ny : Int
+  buckets : Array[Array[Int]]
+} derive(Eq, @debug.Debug)
+pub fn SpatialHashGrid2D::get_cell_index(Self, Point2D) -> Int
+pub fn SpatialHashGrid2D::insert(Self, Int, Point2D) -> Unit
+pub fn SpatialHashGrid2D::new(BoundingBox, Double) -> Self
+pub fn SpatialHashGrid2D::query_nearby(Self, Point2D) -> Array[Int]
+
+pub struct SpawningCalendar {
+  lunar_day_peak : Int
+  water_temp_threshold : Double
+  events : Array[ReleaseEvent]
+} derive(Eq, @debug.Debug)
+pub fn SpawningCalendar::add_event(Self, ReleaseEvent) -> Unit
+pub fn SpawningCalendar::get_events_in_window(Self, Double, Double) -> Array[ReleaseEvent]
+pub fn SpawningCalendar::new(lunar_day_peak? : Int, water_temp_threshold? : Double) -> Self
+
+pub struct SubstrateComposition {
+  live_coral_cover_pct : Double
+  crustose_coralline_algae_pct : Double
+  macroalgae_turf_pct : Double
+  sand_rubble_pct : Double
+} derive(Eq, @debug.Debug)
+pub fn SubstrateComposition::new(live_coral_cover_pct? : Double, crustose_coralline_algae_pct? : Double, macroalgae_turf_pct? : Double, sand_rubble_pct? : Double) -> Self
+pub fn SubstrateComposition::settlement_suitability(Self) -> Double
+
+pub struct UTMCoordinate {
+  easting : Double
+  northing : Double
+  zone : Int
+  northern_hemisphere : Bool
+} derive(Eq, @debug.Debug)
+pub fn UTMCoordinate::new(easting~ : Double, northing~ : Double, zone~ : Int, northern_hemisphere? : Bool) -> Self
+
 pub struct Vector2D {
   u : Double
   v : Double
 } derive(Eq, @debug.Debug)
 pub fn Vector2D::add(Self, Self) -> Self
 pub fn Vector2D::angle(Self) -> Double
+pub fn Vector2D::dot(Self, Self) -> Double
 pub fn Vector2D::magnitude(Self) -> Double
 pub fn Vector2D::new(Double, Double) -> Self
 pub fn Vector2D::scale(Self, Double) -> Self
+
+pub struct Vector3D {
+  u : Double
+  v : Double
+  w : Double
+} derive(Eq, @debug.Debug)
+pub fn Vector3D::add(Self, Self) -> Self
+pub fn Vector3D::magnitude(Self) -> Double
+pub fn Vector3D::new(Double, Double, Double) -> Self
+pub fn Vector3D::scale(Self, Double) -> Self
 
 // Type aliases
 

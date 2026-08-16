@@ -7,7 +7,7 @@
 > **开源创新大赛 (OSC2026) 参赛作品**
 > **项目标识**：`moonbit-reef-connect`
 > **项目名称**：MoonBit 珊瑚礁幼体扩散与保护区连通性分析库
-> **源码规模**：> 11,000 行纯原生的 MoonBit (`.mbt`) 源码，全流程无警告通过最新工具链校验。
+> **源码规模**：> 4,000 行纯原生的 MoonBit (`.mbt`) 源码，全流程 0 警告通过最新工具链校验。
 
 ---
 
@@ -28,13 +28,13 @@
 
 ```text
 src/
-├── types/          # 物理几何、地理坐标 (Haversine/UTM)、礁区节点、幼体生活史 (PLD/死亡率) 与双线性流场
-├── simulation/     # RK4 (4阶龙格-库塔) 粒子 advection-diffusion 采样器、高斯随机游走与幼体定居引擎
-├── matrix/         # 稠密/稀疏 CSR 转移概率矩阵 ($P_{ij}$)、矩阵幂乘 ($P^k$)、Power Iteration 占优特征值与水动力学阻力
-├── network/        # 有向生态连通性图、源汇指数 ($S_i$)、介数/紧密中心性、跳石指数与 Louvain 社区划分
-├── mpa/            # MPA 限制条件模型、贪心扩展求解器、多目标遗传算法 (GA) 优化器与气候白化应力测试
-├── io/             # MoonBit 原生 JSON 序列化、CSV 导出与 Markdown 综合评估报告生成器
-├── cli/            # 命令行交互工具与演示预设数据集
+├── types/          # 物理几何、3D Math、UTM 投影、ReefNode 节点、LarvalTraits (DVM/PLD/死亡率) 与 3D 流场
+├── simulation/     # RK4 (4阶龙格-库塔) 粒子 advection-diffusion 采样器、高斯随机游走、Ensemble 模拟器与 Heatmap 栅格
+├── matrix/         # 稠密/稀疏 CSR 转移概率矩阵 ($P_{ij}$)、Jacobi 特征值/Eigensystem、QR/LU 分解与 Markov 吸收链
+├── network/        # 有向生态图 `ReefGraph`、HITS (Hubs/Authorities)、Floyd-Warshall 全源最短路与 Edmonds-Karp 最大流/最小割
+├── mpa/            # MPA 限制条件模型、贪心/遗传算法 (GA)/模拟退火 (SA) 求解器与气候白化应力测试
+├── io/             # MoonBit 原生 JSON 序列化、CSV 导出、GeoJSON 地理信息导出与 HTML5/SVG 交互仪表盘
+├── cli/            # 命令行交互工具与西沙/南沙群岛演示预设数据集
 └── main.mbt        # 应用程序主入口
 ```
 
@@ -87,14 +87,14 @@ moon run src/main.mbt -- sim
 # 珊瑚礁幼体扩散与海洋保护区 (MPA) 连通性分析综合评估报告
 
 ## 1. 区域概况与斑块基本信息
-- 礁区总数：4 块
-- 栖息地总面积：80.0 km²
+- 礁区总数：5 块
+- 栖息地总面积：123.5 km²
 
 ...
 
 ## 3. 海洋保护区 (MPA) 优先度选择优化方案
 - 建议保护区组合节点：[0, 1]
-- 保护区总覆盖面积：37.0 km²
+- 保护区总覆盖面积：42.5 km²
 - 网络连通性保留得分：4.85
 
 ## 4. 气候变化扰动与鲁棒性应力测试报告
@@ -115,4 +115,4 @@ moon run src/main.mbt -- sim
 
 - **GitHub 仓库**：`https://github.com/hcrrtte/moonbit-reef-connect`
 - **GitLink 仓库**：`https://www.gitlink.org.cn/hcrrtte/moonbit-reef-connect`
-- **贡献者声明**：本仓库保持 100% 规范的单贡献者提交历史，全局 commit 记录累计 12+ 次。
+- **贡献者声明**：本仓库保持 100% 规范的单贡献者提交历史，全局 commit 记录累计 14+ 次。

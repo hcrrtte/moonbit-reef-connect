@@ -12,6 +12,15 @@ pub fn ln_or_approx(Double) -> Double
 // Errors
 
 // Types and methods
+pub struct DispersalHeatmap {
+  bounds : @types.BoundingBox
+  nx : Int
+  ny : Int
+  density : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn DispersalHeatmap::add_particle_position(Self, @types.Point2D, weight? : Double) -> Unit
+pub fn DispersalHeatmap::new(@types.BoundingBox, Int, Int) -> Self
+
 pub struct DispersalSimulator {
   flow : @types.FlowField
   reefs : Array[@types.ReefNode]
@@ -21,6 +30,14 @@ pub struct DispersalSimulator {
 pub fn DispersalSimulator::new(flow~ : @types.FlowField, reefs~ : Array[@types.ReefNode], config? : SimulationConfig, traits? : @types.LarvalTraits) -> Self
 pub fn DispersalSimulator::run(Self, seed? : Int) -> SimulationResult
 
+pub struct EnsembleSimulator {
+  flow_scenarios : Array[@types.FlowField]
+  reefs : Array[@types.ReefNode]
+  config : SimulationConfig
+} derive(Eq, @debug.Debug)
+pub fn EnsembleSimulator::new(flow_scenarios~ : Array[@types.FlowField], reefs~ : Array[@types.ReefNode], config? : SimulationConfig) -> Self
+pub fn EnsembleSimulator::run_ensemble(Self, base_seed? : Int) -> SimulationResult
+
 pub struct Particle {
   id : Int
   source_reef_id : Int
@@ -28,9 +45,11 @@ pub struct Particle {
   mut age_hours : Double
   mut state : ParticleState
   traits : @types.LarvalTraits
+  mut location_3d : @types.Point3D
 } derive(Eq, @debug.Debug)
 pub fn Particle::get_age_hours(Self) -> Double
 pub fn Particle::get_location(Self) -> @types.Point2D
+pub fn Particle::get_location_3d(Self) -> @types.Point3D
 pub fn Particle::get_state(Self) -> ParticleState
 pub fn Particle::new(id~ : Int, source_reef_id~ : Int, location~ : @types.Point2D, traits~ : @types.LarvalTraits) -> Self
 pub fn Particle::set_age_hours(Self, Double) -> Unit
