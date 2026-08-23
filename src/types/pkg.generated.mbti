@@ -14,6 +14,8 @@ pub fn compute_ekman_wind_drift(Double, Double) -> Vector2D
 
 pub fn compute_m2_tidal_velocity(Double, amplitude_u? : Double, amplitude_v? : Double, phase_shift? : Double) -> Vector2D
 
+pub fn confidence_interval_95(Array[Double]) -> ConfidenceInterval
+
 pub fn convert_lat_lon_to_utm(Point2D) -> UTMCoordinate
 
 pub fn cos(Double) -> Double
@@ -26,13 +28,31 @@ pub fn ln(Double) -> Double
 
 pub fn log10(Double) -> Double
 
+pub fn mean(Array[Double]) -> Double
+
 pub fn pow(Double, Double) -> Double
+
+pub fn quantile(Array[Double], Double) -> Double
 
 pub fn rad_to_deg(Double) -> Double
 
 pub fn sin(Double) -> Double
 
 pub fn sqrt(Double) -> Double
+
+pub fn standard_deviation(Array[Double]) -> Double
+
+pub fn validate_bounds(BoundingBox) -> ValidationReport
+
+pub fn validate_flow_field(FlowField) -> ValidationReport
+
+pub fn validate_larval_traits(LarvalTraits) -> ValidationReport
+
+pub fn validate_reef(ReefNode) -> ValidationReport
+
+pub fn validate_reefs(Array[ReefNode]) -> ValidationReport
+
+pub fn variance(Array[Double]) -> Double
 
 // Errors
 
@@ -58,6 +78,17 @@ pub struct BoundingBox3D {
 } derive(Eq, @debug.Debug)
 pub fn BoundingBox3D::contains(Self, Point3D) -> Bool
 pub fn BoundingBox3D::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ConfidenceInterval {
+  mean : Double
+  lower : Double
+  upper : Double
+  sample_count : Int
+} derive(Eq, @debug.Debug)
+pub fn ConfidenceInterval::lower_bound(Self) -> Double
+pub fn ConfidenceInterval::mean_value(Self) -> Double
+pub fn ConfidenceInterval::sample_size(Self) -> Int
+pub fn ConfidenceInterval::upper_bound(Self) -> Double
 
 pub enum DevelopmentalStage {
   Embryo
@@ -107,6 +138,7 @@ pub struct LarvalTraits {
 pub fn LarvalTraits::acropora_default() -> Self
 pub fn LarvalTraits::competency_probability(Self, Double) -> Double
 pub fn LarvalTraits::get_developmental_stage(Self, Double, is_settled? : Bool) -> DevelopmentalStage
+pub fn LarvalTraits::new(species_name~ : String, pld_min_days~ : Double, pld_max_days~ : Double, daily_mortality_rate~ : Double, swim_speed_m_s~ : Double, competency_peak_days~ : Double, vertical_migration_depth_m~ : Double, thermal_optimum_celsius~ : Double, thermal_tolerance_range~ : Double) -> Self
 pub fn LarvalTraits::porites_default() -> Self
 pub fn LarvalTraits::survival_rate(Self, Double, ambient_temp_celsius? : Double) -> Double
 pub fn LarvalTraits::target_dvm_depth(Self, Double) -> Double
@@ -195,6 +227,34 @@ pub struct UTMCoordinate {
   northern_hemisphere : Bool
 } derive(Eq, @debug.Debug)
 pub fn UTMCoordinate::new(easting~ : Double, northing~ : Double, zone~ : Int, northern_hemisphere? : Bool) -> Self
+
+pub struct ValidationIssue {
+  code : String
+  severity : ValidationSeverity
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn ValidationIssue::code(Self) -> String
+pub fn ValidationIssue::message(Self) -> String
+pub fn ValidationIssue::new(code~ : String, severity~ : ValidationSeverity, message~ : String) -> Self
+pub fn ValidationIssue::severity(Self) -> ValidationSeverity
+pub fn ValidationIssue::warning(code~ : String, message~ : String) -> Self
+
+pub struct ValidationReport {
+  valid : Bool
+  issues : Array[ValidationIssue]
+} derive(Eq, @debug.Debug)
+pub fn ValidationReport::error_count(Self) -> Int
+pub fn ValidationReport::has_code(Self, String) -> Bool
+pub fn ValidationReport::is_valid(Self) -> Bool
+pub fn ValidationReport::issue_count(Self) -> Int
+pub fn ValidationReport::issues(Self) -> Array[ValidationIssue]
+pub fn ValidationReport::merge(Self, Self) -> Self
+pub fn ValidationReport::new(Array[ValidationIssue]) -> Self
+
+pub enum ValidationSeverity {
+  Warning
+  Error
+} derive(Eq, @debug.Debug)
 
 pub struct Vector2D {
   u : Double
