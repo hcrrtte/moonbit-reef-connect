@@ -9,6 +9,8 @@ import {
 // Values
 pub fn ln_or_approx(Double) -> Double
 
+pub fn run_replicates(DispersalSimulator, replicates? : Int, base_seed? : Int) -> ReplicationSummary
+
 // Errors
 
 // Types and methods
@@ -72,6 +74,21 @@ pub fn RandomGen::next_double(Self) -> Double
 pub fn RandomGen::next_gaussian(Self) -> Double
 pub fn RandomGen::next_int(Self) -> Int
 
+pub struct ReplicationSummary {
+  results : Array[SimulationResult]
+  seeds : Array[Int]
+  settled_rate_interval : @types.ConfidenceInterval
+  dead_rate_interval : @types.ConfidenceInterval
+  lost_rate_interval : @types.ConfidenceInterval
+} derive(Eq, @debug.Debug)
+pub fn ReplicationSummary::all_counts_are_conserved(Self) -> Bool
+pub fn ReplicationSummary::dead_rate_interval(Self) -> @types.ConfidenceInterval
+pub fn ReplicationSummary::lost_rate_interval(Self) -> @types.ConfidenceInterval
+pub fn ReplicationSummary::replication_count(Self) -> Int
+pub fn ReplicationSummary::results(Self) -> Array[SimulationResult]
+pub fn ReplicationSummary::seeds(Self) -> Array[Int]
+pub fn ReplicationSummary::settled_rate_interval(Self) -> @types.ConfidenceInterval
+
 pub struct SettlementEngine {
   reefs : Array[@types.ReefNode]
 } derive(Eq, @debug.Debug)
@@ -86,6 +103,24 @@ pub struct SimulationConfig {
 pub fn SimulationConfig::default() -> Self
 pub fn SimulationConfig::new(total_duration_days? : Double, dt_hours? : Double, particles_per_reef? : Int) -> Self
 
+pub struct SimulationDiagnostics {
+  total_particles : Int
+  outcome_count : Int
+  unresolved_count : Int
+  settled_rate : Double
+  dead_rate : Double
+  lost_rate : Double
+  source_settlement_rates : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn SimulationDiagnostics::dead_rate(Self) -> Double
+pub fn SimulationDiagnostics::from_result(SimulationResult) -> Self
+pub fn SimulationDiagnostics::lost_rate(Self) -> Double
+pub fn SimulationDiagnostics::outcome_count(Self) -> Int
+pub fn SimulationDiagnostics::settled_rate(Self) -> Double
+pub fn SimulationDiagnostics::source_settlement_rates(Self) -> Array[Double]
+pub fn SimulationDiagnostics::total_particles(Self) -> Int
+pub fn SimulationDiagnostics::unresolved_count(Self) -> Int
+
 pub struct SimulationResult {
   total_particles : Int
   settled_count : Int
@@ -94,6 +129,7 @@ pub struct SimulationResult {
   num_reefs : Int
   settled_counts : Array[Int]
 } derive(Eq, @debug.Debug)
+pub fn SimulationResult::counts_are_conserved(Self) -> Bool
 pub fn SimulationResult::get_transition_count(Self, Int, Int) -> Int
 pub fn SimulationResult::new(total_particles~ : Int, settled_count~ : Int, dead_count~ : Int, lost_count~ : Int, num_reefs~ : Int, settled_counts~ : Array[Int]) -> Self
 

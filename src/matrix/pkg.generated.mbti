@@ -18,7 +18,11 @@ pub fn compute_matrix_inverse(DispersalMatrix) -> DispersalMatrix
 
 pub fn compute_qr_decomposition(DispersalMatrix) -> QRDecompositionResult
 
+pub fn propagate_generations(DispersalMatrix, Int) -> DispersalMatrix
+
 pub fn solve_linear_system_lu(LUDecompositionResult, Array[Double]) -> Array[Double]
+
+pub fn validate_transition_matrix(DispersalMatrix, tolerance? : Double) -> MatrixDiagnostics
 
 // Errors
 
@@ -68,6 +72,27 @@ pub struct MarkovChainResult {
   mean_first_passage_time : DispersalMatrix
 } derive(Eq, @debug.Debug)
 pub fn MarkovChainResult::new(fundamental_matrix~ : DispersalMatrix, absorption_probabilities~ : DispersalMatrix, mean_first_passage_time~ : DispersalMatrix) -> Self
+
+pub struct MatrixDiagnostics {
+  dimension : Int
+  negative_count : Int
+  invalid_row_count : Int
+  max_row_sum_error : Double
+  non_zero_count : Int
+  active_row_count : Int
+  non_negative : Bool
+  row_stochastic : Bool
+} derive(Eq, @debug.Debug)
+pub fn MatrixDiagnostics::coverage(Self) -> Double
+pub fn MatrixDiagnostics::density(Self) -> Double
+pub fn MatrixDiagnostics::dimension(Self) -> Int
+pub fn MatrixDiagnostics::invalid_row_count(Self) -> Int
+pub fn MatrixDiagnostics::is_non_negative(Self) -> Bool
+pub fn MatrixDiagnostics::is_row_stochastic(Self) -> Bool
+pub fn MatrixDiagnostics::is_valid(Self) -> Bool
+pub fn MatrixDiagnostics::max_row_sum_error(Self) -> Double
+pub fn MatrixDiagnostics::negative_count(Self) -> Int
+pub fn MatrixDiagnostics::quality_score(Self) -> Double
 
 pub struct QRDecompositionResult {
   q : DispersalMatrix
