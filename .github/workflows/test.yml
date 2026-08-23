@@ -47,6 +47,9 @@ jobs:
       - name: Check all stable targets
         run: moon check --target all --deny-warn
 
+      - name: Build executable
+        run: moon build
+
       - name: Check generated interfaces
         shell: bash
         run: |

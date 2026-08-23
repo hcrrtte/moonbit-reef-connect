@@ -96,12 +96,28 @@ pub fn DispersalSimulator::run(
   self : DispersalSimulator,
   seed? : Int = 42,
 ) -> SimulationResult {
-  let rng = RandomGen::new(seed)
-  let engine = SettlementEngine::new(self.reefs)
   let num_reefs = self.reefs.length()
   let settled_counts = Array::make(num_reefs * num_reefs, 0)
+  let particles_per_reef = if self.config.particles_per_reef > 0 {
+    self.config.particles_per_reef
+  } else {
+    0
+  }
+  let total_particles = num_reefs * particles_per_reef
+  if !@types.validate_reefs(self.reefs).is_valid() {
+    return SimulationResult::new(
+      total_particles~,
+      settled_count=0,
+      dead_count=0,
+      lost_count=total_particles,
+      num_reefs~,
+      settled_counts~,
+    )
+  }
 
-  let mut total_particles = 0
+  let rng = RandomGen::new(seed)
+  let engine = SettlementEngine::new(self.reefs)
+
   let mut total_settled = 0
   let mut total_dead = 0
   let mut total_lost = 0
@@ -109,9 +125,8 @@ pub fn DispersalSimulator::run(
   let max_steps = (self.config.total_duration_days * 24.0 / self.config.dt_hours).to_int()
 
   for src_idx, source_reef in self.reefs {
-    for p_idx in 0..<self.config.particles_per_reef {
-      total_particles = total_particles + 1
-      let particle_id = src_idx * self.config.particles_per_reef + p_idx
+    for p_idx in 0..<particles_per_reef {
+      let particle_id = src_idx * particles_per_reef + p_idx
       let p = Particle::new(
         id=particle_id,
         source_reef_id=source_reef.id,

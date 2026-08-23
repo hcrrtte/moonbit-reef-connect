@@ -57,3 +57,31 @@ test "zero replication requests return an empty summary" {
   assert_eq(summary.seeds().length(), 0)
   assert_eq(summary.settled_rate_interval().sample_size(), 0)
 }
+
+///|
+test "simulation rejects duplicate reef identifiers without misattribution" {
+  let first = @types.ReefNode::new(
+    id=3,
+    name="Duplicate A",
+    location=@types.Point2D::new(0.5, 0.5),
+    area_km2=2.0,
+  )
+  let second = @types.ReefNode::new(
+    id=3,
+    name="Duplicate B",
+    location=@types.Point2D::new(0.6, 0.6),
+    area_km2=2.0,
+  )
+  let bounds = @types.BoundingBox::new(0.0, 0.0, 1.0, 1.0)
+  let flow = @types.FlowField::new(bounds~, nx=2, ny=2)
+  let config = SimulationConfig::new(
+    total_duration_days=0.0,
+    dt_hours=1.0,
+    particles_per_reef=2,
+  )
+  let simulator = DispersalSimulator::new(flow~, reefs=[first, second], config~)
+  let result = simulator.run()
+  assert_eq(result.total_particles, 4)
+  assert_eq(result.lost_count, 4)
+  assert_eq(result.settled_count, 0)
+}

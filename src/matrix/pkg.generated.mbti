@@ -122,6 +122,7 @@ pub fn MarkovChainResult::new(fundamental_matrix~ : DispersalMatrix, absorption_
 pub struct MatrixDiagnostics {
   dimension : Int
   negative_count : Int
+  non_finite_count : Int
   invalid_row_count : Int
   max_row_sum_error : Double
   non_zero_count : Int
@@ -138,6 +139,7 @@ pub fn MatrixDiagnostics::is_row_stochastic(Self) -> Bool
 pub fn MatrixDiagnostics::is_valid(Self) -> Bool
 pub fn MatrixDiagnostics::max_row_sum_error(Self) -> Double
 pub fn MatrixDiagnostics::negative_count(Self) -> Int
+pub fn MatrixDiagnostics::non_finite_count(Self) -> Int
 pub fn MatrixDiagnostics::quality_score(Self) -> Double
 
 pub struct QRDecompositionResult {

@@ -35,6 +35,25 @@ test "reef validation reports every invalid numeric field" {
 }
 
 ///|
+test "reef collection validation rejects duplicate identifiers" {
+  let first = ReefNode::new(
+    id=4,
+    name="First",
+    location=Point2D::new(110.0, 10.0),
+    area_km2=4.0,
+  )
+  let second = ReefNode::new(
+    id=4,
+    name="Second",
+    location=Point2D::new(111.0, 10.0),
+    area_km2=4.0,
+  )
+  let report = validate_reefs([first, second])
+  assert_false(report.is_valid())
+  assert_true(report.has_code("reef.id.duplicate"))
+}
+
+///|
 test "larval and flow validation handle malformed profiles" {
   let traits = LarvalTraits::new(
     species_name="",

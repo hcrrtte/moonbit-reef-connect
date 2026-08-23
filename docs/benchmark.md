@@ -11,7 +11,7 @@ It is intentionally small enough for local runs and CI.
   explicit connector node used to keep the fixture dimension fixed.
 - Particles: 80 per node
 - Replicates: 3
-- Seed sequence: `20260824`, `202616743`, `202624662`
+- Seed sequence: `20260824`, `20268743`, `20276662`
 - Flow: `FlowField::new`, 20 × 20 grid, diffusion coefficient `1.0`, zero
   advective velocity. This is a repeatability control scenario, not a claim
   that the synthetic flow is field-calibrated.
@@ -31,9 +31,12 @@ moon run src/main.mbt -- benchmark
 ## Measured result
 
 Measured locally on 2026-08-24 with MoonBit `0.1.20260819` / MoonC `0.10.9`.
-The command completed in **468.57 ms** under PowerShell; runtime includes
-program startup and native compilation/cache effects, so use the command again
-for comparisons on another machine.
+The command completed in **499.23 ms** under PowerShell. The default `moon run`
+path uses MoonBit's default wasm target; this wall-clock sample includes
+process startup, wasm execution, and any cached build overhead. It is a local
+reproducibility sample, not a cross-platform performance claim. For a native
+comparison, run `moon run --target native src/main.mbt -- benchmark` and record
+that result separately.
 
 ```text
 reef-connect benchmark

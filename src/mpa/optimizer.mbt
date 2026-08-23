@@ -58,6 +58,14 @@ pub fn MPAOptimizer::evaluate_portfolio_score(
 /// Executes Greedy Expansion MPA optimization
 pub fn MPAOptimizer::optimize_greedy(self : MPAOptimizer) -> MPACandidateSet {
   let n = self.reefs.length()
+  if n <= 0 || self.constraints.target_num_mpas <= 0 {
+    return MPACandidateSet::new(
+      selected_node_indices=[],
+      total_area_km2=0.0,
+      network_retention_score=0.0,
+      fitness_score=0.0,
+    )
+  }
   let selected = []
   let mut current_area = 0.0
 
@@ -118,6 +126,14 @@ pub fn MPAOptimizer::optimize_genetic(
   seed? : Int = 1234,
 ) -> MPACandidateSet {
   let n = self.reefs.length()
+  if n <= 0 || pop_size <= 0 || generations <= 0 {
+    return MPACandidateSet::new(
+      selected_node_indices=[],
+      total_area_km2=0.0,
+      network_retention_score=0.0,
+      fitness_score=0.0,
+    )
+  }
   let rng = @simulation.RandomGen::new(seed)
 
   let population = []

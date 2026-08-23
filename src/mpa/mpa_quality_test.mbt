@@ -68,3 +68,24 @@ test "portfolio sensitivity is deterministic and preserves bounds" {
   assert_eq(scores[0], 0.0)
   assert_true(scores[1] <= scores[2])
 }
+
+///|
+test "optimizers return empty candidates for empty or disabled searches" {
+  let empty_optimizer = MPAOptimizer::new(
+    reefs=[],
+    mat=@matrix.DispersalMatrix::new(0),
+    constraints=MPAConstraints::new(target_num_mpas=2),
+  )
+  let greedy = empty_optimizer.optimize_greedy()
+  assert_eq(greedy.selected_node_indices.length(), 0)
+  assert_eq(greedy.total_area_km2, 0.0)
+
+  let genetic = empty_optimizer.optimize_genetic(pop_size=0, generations=5)
+  assert_eq(genetic.selected_node_indices.length(), 0)
+
+  let annealing = SimulatedAnnealingOptimizer::new(
+    optimizer=empty_optimizer,
+    max_iterations=2,
+  ).optimize()
+  assert_eq(annealing.selected_node_indices.length(), 0)
+}

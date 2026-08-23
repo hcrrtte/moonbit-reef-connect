@@ -34,7 +34,7 @@ field-calibrated observations.
 - Greedy, genetic, and simulated-annealing MPA optimizers with candidate
   normalization, Pareto-frontier extraction, and sensitivity analysis.
 - Validation and statistics primitives, including confidence intervals,
-  quantiles, flow-field checks, and scenario diagnostics.
+  quantiles, flow-field checks, scenario grids, and risk/monitoring decisions.
 - JSON, CSV, GeoJSON, Markdown, and HTML/SVG export paths.
 
 ## Repository layout
@@ -66,7 +66,7 @@ Run the example analysis:
     moon run src/main.mbt -- sim
 
 The CLI also supports deterministic exports and a small reproducible
-acceptance benchmark:
+benchmark:
 
     moon run src/main.mbt -- json
     moon run src/main.mbt -- geojson
@@ -74,11 +74,14 @@ acceptance benchmark:
     moon run src/main.mbt -- benchmark
 
 Benchmark parameters, measured output, and interpretation notes are in
-[docs/benchmark.md](docs/benchmark.md).
+[docs/benchmark.md](docs/benchmark.md). Fixture provenance and modeling limits
+are described in [docs/data-sources.md](docs/data-sources.md).
 
 ## Library workflow
 
-At the package level, the main analysis stages can be composed independently:
+At the package level, the main analysis stages can be composed independently.
+The following is an illustrative composition inside a package that imports the
+relevant modules:
 
     let diagnostics = @matrix.validate_transition_matrix(transition_matrix)
     let graph = @network.ReefGraph::from_dispersal_matrix(reefs, transition_matrix)

@@ -8,7 +8,15 @@ import {
 }
 
 // Values
+pub fn allocate_monitoring_effort(Array[NodeRiskProfile], Double) -> Array[Double]
+
+pub fn allocate_monitoring_effort_with_caps(Array[NodeRiskProfile], Double, minimum_hours~ : Double, maximum_hours~ : Double) -> Array[Double]
+
+pub fn compare_network_observations(@matrix.DispersalMatrix, @matrix.DispersalMatrix) -> NetworkDelta
+
 pub fn compare_networks(@matrix.DispersalMatrix, @matrix.DispersalMatrix) -> NetworkDelta
+
+pub fn compute_node_risk_profiles(Array[@types.ReefNode], @matrix.DispersalMatrix) -> Array[NodeRiskProfile]
 
 pub fn compute_reachability(ReefGraph, Int, max_hops? : Int) -> ReachabilitySummary
 
@@ -20,19 +28,33 @@ pub fn edge_weight_quantile(@matrix.DispersalMatrix, Double) -> Double
 
 pub fn extract_bipartite_projection(@matrix.DispersalMatrix, Array[Int], Array[Int]) -> BipartiteReefProjection
 
+pub fn intervention_priority(NodeRiskProfile) -> Double
+
+pub fn intervention_risk_coverage(Array[NodeRiskProfile], Array[Int]) -> Double
+
 pub fn mean_nonzero_edge_weight(@matrix.DispersalMatrix) -> Double
+
+pub fn mean_selected_risk(Array[NodeRiskProfile], Array[Int]) -> Double
 
 pub fn network_conservation_error(@matrix.DispersalMatrix) -> Double
 
 pub fn normalized_source_scores(@matrix.DispersalMatrix) -> Array[Double]
 
+pub fn rank_intervention_indices(Array[NodeRiskProfile], Int) -> Array[Int]
+
+pub fn rank_operational_priorities(Array[NodeRiskProfile], Int) -> Array[Int]
+
 pub fn rank_sink_indices(@matrix.DispersalMatrix) -> Array[Int]
 
 pub fn rank_source_indices(@matrix.DispersalMatrix) -> Array[Int]
 
+pub fn select_intervention_indices(Array[NodeRiskProfile], Int) -> Array[Int]
+
 pub fn simulate_ordered_failures(Array[@types.ReefNode], @matrix.DispersalMatrix, Array[Int]) -> RobustnessCurve
 
 pub fn source_sink_balance(@matrix.DispersalMatrix, Int) -> Double
+
+pub fn summarize_intervention_set(Array[NodeRiskProfile], Array[Int]) -> Array[Double]
 
 pub fn summarize_network(ReefGraph, @matrix.DispersalMatrix) -> NetworkObservationReport
 
@@ -93,6 +115,12 @@ pub struct NetworkDelta {
   density_delta : Double
   quality_delta : Double
 } derive(Eq, @debug.Debug)
+pub fn NetworkDelta::baseline_flux(Self) -> Double
+pub fn NetworkDelta::density_delta(Self) -> Double
+pub fn NetworkDelta::flux_delta(Self) -> Double
+pub fn NetworkDelta::observed_flux(Self) -> Double
+pub fn NetworkDelta::quality_delta(Self) -> Double
+pub fn NetworkDelta::retention_ratio(Self) -> Double
 
 pub struct NetworkMetricsEngine {
   graph : ReefGraph
@@ -133,6 +161,18 @@ pub struct NodeMetrics {
   stepping_stone_index : Double
   pagerank_centrality : Double
 } derive(Eq, @debug.Debug)
+
+pub struct NodeRiskProfile {
+  node_index : Int
+  risk_score : Double
+  influence : Double
+  isolation : Double
+} derive(Eq, @debug.Debug)
+pub fn NodeRiskProfile::influence(Self) -> Double
+pub fn NodeRiskProfile::isolation(Self) -> Double
+pub fn NodeRiskProfile::new(node_index~ : Int, risk_score~ : Double, influence~ : Double, isolation~ : Double) -> Self
+pub fn NodeRiskProfile::node_index(Self) -> Int
+pub fn NodeRiskProfile::risk_score(Self) -> Double
 
 pub struct PathResult {
   source_idx : Int

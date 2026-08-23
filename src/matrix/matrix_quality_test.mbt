@@ -41,6 +41,21 @@ test "matrix diagnostics handle empty and sparse matrices" {
 }
 
 ///|
+test "matrix diagnostics reject non-finite transition entries" {
+  let nan_matrix = DispersalMatrix::new(1)
+  nan_matrix.set(0, 0, 0.0 / 0.0)
+  let nan_report = validate_transition_matrix(nan_matrix)
+  assert_false(nan_report.is_valid())
+  assert_eq(nan_report.non_finite_count(), 1)
+
+  let inf_matrix = DispersalMatrix::new(1)
+  inf_matrix.set(0, 0, 1.0 / 0.0)
+  let inf_report = validate_transition_matrix(inf_matrix)
+  assert_false(inf_report.is_valid())
+  assert_eq(inf_report.non_finite_count(), 1)
+}
+
+///|
 test "multi-generation propagation uses matrix powers and identity at zero" {
   let transition = DispersalMatrix::new(2)
   transition.set(0, 0, 0.5)

@@ -240,12 +240,7 @@ pub fn run_benchmark_report() -> String {
 pub fn run_full_analysis_report() -> String {
   let reefs = generate_sample_paracel_reefs()
   let bounds = @types.BoundingBox::new(111.0, 15.5, 113.5, 17.5)
-  let flow = @types.FlowField::generate_coastal_jet(
-    bounds~,
-    nx=15,
-    ny=15,
-    jet_speed=0.8,
-  )
+  let flow = @types.FlowField::new(bounds~, nx=15, ny=15, diffusion_coeff=1.0)
 
   let config = @simulation.SimulationConfig::new(
     total_duration_days=20.0,

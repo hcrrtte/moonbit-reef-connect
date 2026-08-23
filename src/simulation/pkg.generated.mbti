@@ -7,9 +7,27 @@ import {
 }
 
 // Values
+pub fn compare_scenarios(Array[ScenarioOutcome]) -> ScenarioComparison
+
 pub fn ln_or_approx(Double) -> Double
 
+pub fn outcome_improves_on(ScenarioOutcome, ScenarioOutcome, minimum_gain? : Double) -> Bool
+
 pub fn run_replicates(DispersalSimulator, replicates? : Int, base_seed? : Int) -> ReplicationSummary
+
+pub fn run_scenario(SimulationScenario, @types.FlowField, Array[@types.ReefNode]) -> ScenarioOutcome
+
+pub fn run_scenario_grid(Array[SimulationScenario], @types.FlowField, Array[@types.ReefNode]) -> Array[ScenarioOutcome]
+
+pub fn run_scenario_replicates(SimulationScenario, @types.FlowField, Array[@types.ReefNode], Int) -> Array[ScenarioOutcome]
+
+pub fn scenario_grid(Array[String], Array[Double], Array[Int], Array[Int]) -> Array[SimulationScenario]
+
+pub fn scenario_operational_score(ScenarioOutcome) -> Double
+
+pub fn scenario_operational_scores(Array[ScenarioOutcome]) -> Array[Double]
+
+pub fn summarize_scenarios(Array[ScenarioOutcome]) -> ScenarioStatistics
 
 // Errors
 
@@ -89,6 +107,56 @@ pub fn ReplicationSummary::results(Self) -> Array[SimulationResult]
 pub fn ReplicationSummary::seeds(Self) -> Array[Int]
 pub fn ReplicationSummary::settled_rate_interval(Self) -> @types.ConfidenceInterval
 
+pub struct ScenarioComparison {
+  outcomes : Array[ScenarioOutcome]
+  ranking : Array[Int]
+  best_index : Int
+  worst_index : Int
+  mean_settled_rate : Double
+  settled_rate_spread : Double
+} derive(Eq, @debug.Debug)
+pub fn ScenarioComparison::best_index(Self) -> Int
+pub fn ScenarioComparison::mean_settled_rate(Self) -> Double
+pub fn ScenarioComparison::outcomes(Self) -> Array[ScenarioOutcome]
+pub fn ScenarioComparison::ranking(Self) -> Array[Int]
+pub fn ScenarioComparison::settled_rate_spread(Self) -> Double
+pub fn ScenarioComparison::worst_index(Self) -> Int
+
+pub struct ScenarioOutcome {
+  label : String
+  total_particles : Int
+  settled_rate : Double
+  dead_rate : Double
+  lost_rate : Double
+  unresolved_rate : Double
+  source_settlement_rates : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn ScenarioOutcome::dead_rate(Self) -> Double
+pub fn ScenarioOutcome::from_rates(label~ : String, total_particles~ : Int, settled_rate~ : Double, dead_rate~ : Double, lost_rate~ : Double, unresolved_rate~ : Double, source_rates~ : Array[Double]) -> Self
+pub fn ScenarioOutcome::is_conserved(Self) -> Bool
+pub fn ScenarioOutcome::label(Self) -> String
+pub fn ScenarioOutcome::lost_rate(Self) -> Double
+pub fn ScenarioOutcome::mean_source_settlement_rate(Self) -> Double
+pub fn ScenarioOutcome::settled_rate(Self) -> Double
+pub fn ScenarioOutcome::source_settlement_rates(Self) -> Array[Double]
+pub fn ScenarioOutcome::total_particles(Self) -> Int
+pub fn ScenarioOutcome::unresolved_rate(Self) -> Double
+
+pub struct ScenarioStatistics {
+  count : Int
+  mean_settled_rate : Double
+  minimum_settled_rate : Double
+  maximum_settled_rate : Double
+  standard_deviation : Double
+  interval : @types.ConfidenceInterval
+} derive(Eq, @debug.Debug)
+pub fn ScenarioStatistics::confidence_interval(Self) -> @types.ConfidenceInterval
+pub fn ScenarioStatistics::count(Self) -> Int
+pub fn ScenarioStatistics::maximum_settled_rate(Self) -> Double
+pub fn ScenarioStatistics::mean_settled_rate(Self) -> Double
+pub fn ScenarioStatistics::minimum_settled_rate(Self) -> Double
+pub fn ScenarioStatistics::standard_deviation(Self) -> Double
+
 pub struct SettlementEngine {
   reefs : Array[@types.ReefNode]
 } derive(Eq, @debug.Debug)
@@ -132,6 +200,24 @@ pub struct SimulationResult {
 pub fn SimulationResult::counts_are_conserved(Self) -> Bool
 pub fn SimulationResult::get_transition_count(Self, Int, Int) -> Int
 pub fn SimulationResult::new(total_particles~ : Int, settled_count~ : Int, dead_count~ : Int, lost_count~ : Int, num_reefs~ : Int, settled_counts~ : Array[Int]) -> Self
+
+pub struct SimulationScenario {
+  label : String
+  duration_days : Double
+  dt_hours : Double
+  particles_per_reef : Int
+  seed : Int
+} derive(Eq, @debug.Debug)
+pub fn SimulationScenario::dt_hours(Self) -> Double
+pub fn SimulationScenario::duration_days(Self) -> Double
+pub fn SimulationScenario::is_valid(Self) -> Bool
+pub fn SimulationScenario::label(Self) -> String
+pub fn SimulationScenario::new(label~ : String, duration_days~ : Double, dt_hours~ : Double, particles_per_reef~ : Int, seed~ : Int) -> Self
+pub fn SimulationScenario::particles_per_reef(Self) -> Int
+pub fn SimulationScenario::seed(Self) -> Int
+pub fn SimulationScenario::with_duration(Self, Double) -> Self
+pub fn SimulationScenario::with_particles(Self, Int) -> Self
+pub fn SimulationScenario::with_seed(Self, Int) -> Self
 
 // Type aliases
 

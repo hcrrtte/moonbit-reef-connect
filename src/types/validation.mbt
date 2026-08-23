@@ -299,8 +299,24 @@ pub fn validate_reef(reef : ReefNode) -> ValidationReport {
 pub fn validate_reefs(reefs : Array[ReefNode]) -> ValidationReport {
   let report = ValidationReport::new([])
   let mut combined = report
+  let seen_ids : Array[Int] = []
   for reef in reefs {
     combined = combined.merge(validate_reef(reef))
+    let mut duplicate = false
+    for seen_id in seen_ids {
+      if seen_id == reef.id {
+        duplicate = true
+        break
+      }
+    }
+    if duplicate {
+      combined = combined.merge(
+        ValidationReport::new([
+          error("reef.id.duplicate", "reef ids must be unique"),
+        ]),
+      )
+    }
+    seen_ids.push(reef.id)
   }
   combined
 }

@@ -26,6 +26,14 @@ pub fn SimulatedAnnealingOptimizer::optimize(
 ) -> MPACandidateSet {
   let reefs = self.optimizer.reefs
   let n = reefs.length()
+  if n <= 0 || self.max_iterations <= 0 {
+    return MPACandidateSet::new(
+      selected_node_indices=[],
+      total_area_km2=0.0,
+      network_retention_score=0.0,
+      fitness_score=0.0,
+    )
+  }
   let rng = @simulation.RandomGen::new(seed)
 
   // Initial candidate solution
