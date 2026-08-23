@@ -8,9 +8,15 @@ import {
 }
 
 // Values
+pub fn compute_reachability(ReefGraph, Int, max_hops? : Int) -> ReachabilitySummary
+
 pub fn compute_source_sink_ratio(Double, Double) -> Double
 
+pub fn compute_weighted_path(ReefGraph, Int, Int) -> PathResult
+
 pub fn extract_bipartite_projection(@matrix.DispersalMatrix, Array[Int], Array[Int]) -> BipartiteReefProjection
+
+pub fn simulate_ordered_failures(Array[@types.ReefNode], @matrix.DispersalMatrix, Array[Int]) -> RobustnessCurve
 
 // Errors
 
@@ -85,6 +91,25 @@ pub struct NodeMetrics {
   pagerank_centrality : Double
 } derive(Eq, @debug.Debug)
 
+pub struct PathResult {
+  source_idx : Int
+  target_idx : Int
+  total_distance_km : Double
+  path : Array[Int]
+  reachable : Bool
+} derive(Eq, @debug.Debug)
+pub fn PathResult::hop_count(Self) -> Int
+pub fn PathResult::nodes(Self) -> Array[Int]
+
+pub struct ReachabilitySummary {
+  source_idx : Int
+  total_nodes : Int
+  reachable_count : Int
+  max_hops : Int
+  average_hops : Double
+  reached_nodes : Array[Int]
+} derive(Eq, @debug.Debug)
+
 pub struct ReefGraph {
   num_nodes : Int
   reefs : Array[@types.ReefNode]
@@ -94,6 +119,15 @@ pub fn ReefGraph::add_edge(Self, Int, Int, Double, Double) -> Unit
 pub fn ReefGraph::from_dispersal_matrix(Array[@types.ReefNode], @matrix.DispersalMatrix, threshold? : Double) -> Self
 pub fn ReefGraph::get_out_edges(Self, Int) -> Array[GraphEdge]
 pub fn ReefGraph::new(Array[@types.ReefNode]) -> Self
+
+pub struct RobustnessCurve {
+  removed_nodes : Array[Int]
+  retention_ratios : Array[Double]
+  baseline_flux : Double
+} derive(Eq, @debug.Debug)
+pub fn RobustnessCurve::area_under_curve(Self) -> Double
+pub fn RobustnessCurve::retention_at(Self, Int) -> Double
+pub fn RobustnessCurve::steps(Self) -> Int
 
 // Type aliases
 
