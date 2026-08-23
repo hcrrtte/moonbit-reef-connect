@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | MoonBit 工程结构 | moon.mod、根 src/moon.pkg、7 个功能子包和可执行入口 | 通过 |
 | 生产源码规模 | 60 个 .mbt 文件共 7,132 行；排除 _test.mbt 后生产实现 6,016 行 | 通过 |
-| 测试规模 | 1,116 行测试代码，49 个测试在 wasm、wasm-gc、js、native 均通过 | 通过 |
+| 测试规模 | 1,116 行测试代码，55 个测试在 wasm、wasm-gc、js、native 均通过 | 通过 |
 | 工具链 | moon 0.1.20260819、MoonC 0.10.9；检查使用官方稳定安装脚本 | 通过 |
 | 严格检查 | moon fmt --check、moon check --target all --deny-warn | 通过 |
 | 构建与接口 | moon build、moon info，生成接口无未提交差异 | 通过 |
