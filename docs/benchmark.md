@@ -31,7 +31,7 @@ moon run src/main.mbt -- benchmark
 ## Measured result
 
 Measured locally on 2026-08-24 with MoonBit `0.1.20260819` / MoonC `0.10.9`.
-The command completed in **460.61 ms** under PowerShell; runtime includes
+The command completed in **468.57 ms** under PowerShell; runtime includes
 program startup and native compilation/cache effects, so use the command again
 for comparisons on another machine.
 
