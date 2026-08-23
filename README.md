@@ -1,117 +1,100 @@
-# MoonBit 珊瑚礁幼体扩散与保护区连通性分析库 (`moonbit-reef-connect`)
+# MoonBit Reef Connect
 
 [![MoonBit CI](https://github.com/hcrrtte/moonbit-reef-connect/actions/workflows/test.yml/badge.svg)](https://github.com/hcrrtte/moonbit-reef-connect/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![MoonBit Version](https://img.shields.io/badge/MoonBit-0.10.3-brightgreen.svg)](https://www.moonbitlang.com/)
 
-> **开源创新大赛 (OSC2026) 参赛作品**
-> **项目标识**：`moonbit-reef-connect`
-> **项目名称**：MoonBit 珊瑚礁幼体扩散与保护区连通性分析库
-> **源码规模**：> 4,000 行纯原生的 MoonBit (`.mbt`) 源码，全流程 0 警告通过最新工具链校验。
+MoonBit Reef Connect is a native MoonBit toolkit for exploring coral-reef
+larval dispersal, directed connectivity networks, and marine protected area
+(MPA) portfolios. It combines particle simulation with transition-matrix
+analysis so a scenario can be inspected from physical movement through
+ecological decision support.
 
----
+## Why it is useful
 
-## 🌊 项目背景与生态价值
+The project provides a reproducible computational workflow for questions such
+as:
 
-在海洋保护生物学中，珊瑚礁并非孤立存在的生态岛屿，而是通过浮游幼体在海流作用下的物理扩散（Larval Dispersal）紧密联系在一起的**复合种群（Metapopulation）**。合理规划海洋保护区（Marine Protected Area, MPA）网络需要准确回答以下核心科学问题：
-1. **源-汇关系（Source-Sink Dynamics）**：哪些礁区是提供幼体补充的“源”，哪些是依赖外部补充的“汇”？
-2. **跳石斑块（Stepping-Stone Habitats）**：哪些中间礁区在跨代多步连通中扮演关键中继角色？
-3. **保护区网络优化（MPA Portfolio Optimization）**：在受限的保护总面积与预算下，如何挑选保护区组合以最大化生态网络的整体持久性与抗逆力？
+- Which reef patches export or receive the most larval flow?
+- Which paths and stepping-stone nodes keep a network connected?
+- How does a planned failure sequence change connectivity retention?
+- Which MPA candidates balance protected area, retention, and portfolio score?
 
-`moonbit-reef-connect` 填充了 MoonBit 生态在**海洋计算生态学与复杂网络空间规划**领域的空白。项目拒绝平庸的 Demo 或简单的 API 封装，完全由原生 MoonBit 独立自主研发。
+The bundled geographic fixtures are deterministic computational examples. They
+are suitable for regression tests and demonstrations, not a substitute for
+field-calibrated observations.
 
----
+## Capabilities
 
-## 🏛️ 系统架构与模块设计
+- RK4 advection-diffusion particle simulation with larval PLD, mortality,
+  competency, settlement, and out-of-bounds outcomes.
+- Dense and sparse transition matrices, normalization, matrix powers,
+  eigensystems, decompositions, Markov-chain helpers, and quality diagnostics.
+- Directed reef graphs with centrality, community, flow, shortest paths,
+  reachability, source/sink ranking, and ordered-failure robustness curves.
+- Greedy, genetic, and simulated-annealing MPA optimizers with candidate
+  normalization, Pareto-frontier extraction, and sensitivity analysis.
+- Validation and statistics primitives, including confidence intervals,
+  quantiles, flow-field checks, and scenario diagnostics.
+- JSON, CSV, GeoJSON, Markdown, and HTML/SVG export paths.
 
-代码库采用清晰的模块化多包架构（Multi-Package Architecture）：
+## Repository layout
 
-```text
-src/
-├── types/          # 物理几何、3D Math、UTM 投影、ReefNode 节点、LarvalTraits (DVM/PLD/死亡率) 与 3D 流场
-├── simulation/     # RK4 (4阶龙格-库塔) 粒子 advection-diffusion 采样器、高斯随机游走、Ensemble 模拟器与 Heatmap 栅格
-├── matrix/         # 稠密/稀疏 CSR 转移概率矩阵 ($P_{ij}$)、Jacobi 特征值/Eigensystem、QR/LU 分解与 Markov 吸收链
-├── network/        # 有向生态图 `ReefGraph`、HITS (Hubs/Authorities)、Floyd-Warshall 全源最短路与 Edmonds-Karp 最大流/最小割
-├── mpa/            # MPA 限制条件模型、贪心/遗传算法 (GA)/模拟退火 (SA) 求解器与气候白化应力测试
-├── io/             # MoonBit 原生 JSON 序列化、CSV 导出、GeoJSON 地理信息导出与 HTML5/SVG 交互仪表盘
-├── cli/            # 命令行交互工具与西沙/南沙群岛演示预设数据集
-└── main.mbt        # 应用程序主入口
-```
+    src/
+    ├── types/       Geometry, reef nodes, larval traits, flow fields, and validation
+    ├── simulation/  Particle lifecycle, settlement, ensembles, diagnostics, and replicates
+    ├── matrix/      Dense/CSR matrices, decompositions, Markov analysis, and diagnostics
+    ├── network/     Graph algorithms, centrality, paths, reachability, and robustness
+    ├── mpa/         Portfolio constraints, optimizers, Pareto analysis, and stress tests
+    ├── io/          JSON/CSV/GeoJSON/HTML exports and benchmark report formatting
+    ├── cli/         Sample fixtures, analysis pipeline, and benchmark command
+    └── main.mbt     Command-line entry point
 
----
+## Quick start
 
-## 🚀 快速开始与本地开发
+Install the current stable MoonBit toolchain and confirm it is available:
 
-### 前置要求
+    moon version --all
 
-确保安装了最新版 MoonBit 工具链 (`0.10.3` 或更新版本)：
+Run the checks and tests:
 
-```bash
-moon version --all
-```
+    moon fmt --check
+    moon check --target all --deny-warn
+    moon test --target all --deny-warn
 
-### 1. 构建与类型检查
+Run the example analysis:
 
-严格开启无警告模式：
+    moon run src/main.mbt -- sim
 
-```bash
-moon check --deny-warn
-```
+The CLI also supports deterministic exports and a small reproducible
+acceptance benchmark:
 
-### 2. 运行全量单元测试
+    moon run src/main.mbt -- json
+    moon run src/main.mbt -- geojson
+    moon run src/main.mbt -- csv
+    moon run src/main.mbt -- benchmark
 
-```bash
-moon test --deny-warn
-```
+Benchmark parameters, measured output, and interpretation notes are in
+[docs/benchmark.md](docs/benchmark.md).
 
-### 3. 格式化与接口签名检查
+## Library workflow
 
-```bash
-moon fmt --deny-warn
-moon info --deny-warn
-```
+At the package level, the main analysis stages can be composed independently:
 
-### 4. 运行示例命令行分析器
+    let diagnostics = @matrix.validate_transition_matrix(transition_matrix)
+    let graph = @network.ReefGraph::from_dispersal_matrix(reefs, transition_matrix)
+    let route = @network.compute_weighted_path(graph, source_idx, target_idx)
+    let summary = @simulation.SimulationDiagnostics::from_result(simulation_result)
 
-```bash
-moon run src/main.mbt -- sim
-```
+The generated package interfaces under src/**/pkg.generated.mbti document the
+public API after moon info.
 
----
+## Continuous integration
 
-## 📊 效果示例
+.github/workflows/test.yml runs on Ubuntu, macOS, and Windows. It installs the
+official stable toolchain, checks formatting, type-checks all supported
+targets, verifies generated interfaces, runs tests and native coverage, and
+executes both the example CLI and deterministic benchmark.
 
-控制台将输出详细的 Markdown 格式评估报告：
+## License
 
-```markdown
-# 珊瑚礁幼体扩散与海洋保护区 (MPA) 连通性分析综合评估报告
-
-## 1. 区域概况与斑块基本信息
-- 礁区总数：5 块
-- 栖息地总面积：123.5 km²
-
-...
-
-## 3. 海洋保护区 (MPA) 优先度选择优化方案
-- 建议保护区组合节点：[0, 1]
-- 保护区总覆盖面积：42.5 km²
-- 网络连通性保留得分：4.85
-
-## 4. 气候变化扰动与鲁棒性应力测试报告
-- 连通性保留率：92.4%
-- 关键生态易感跳石斑块：[1]
-```
-
----
-
-## 📜 源码来源说明与开源协议
-
-- **原创性声明**：本项目代码完全由账号创建者本人自主设计、编码与测试，不包含第三方未经授权的私有代码或混淆代码。
-- **开源协议**：本项目基于 [Apache License 2.0](LICENSE) 协议完全开源。
-
----
-
-## 🔗 提交与贡献者信息
-
-- **GitHub 仓库**：`https://github.com/hcrrtte/moonbit-reef-connect`
-- **贡献者声明**：本仓库保持 100% 规范的单贡献者提交历史，全局 commit 记录累计 10+ 次。
+MoonBit Reef Connect is available under the [Apache License 2.0](LICENSE).

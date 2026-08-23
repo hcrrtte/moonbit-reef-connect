@@ -8,15 +8,37 @@ import {
 }
 
 // Values
+pub fn compare_networks(@matrix.DispersalMatrix, @matrix.DispersalMatrix) -> NetworkDelta
+
 pub fn compute_reachability(ReefGraph, Int, max_hops? : Int) -> ReachabilitySummary
 
 pub fn compute_source_sink_ratio(Double, Double) -> Double
 
 pub fn compute_weighted_path(ReefGraph, Int, Int) -> PathResult
 
+pub fn edge_weight_quantile(@matrix.DispersalMatrix, Double) -> Double
+
 pub fn extract_bipartite_projection(@matrix.DispersalMatrix, Array[Int], Array[Int]) -> BipartiteReefProjection
 
+pub fn mean_nonzero_edge_weight(@matrix.DispersalMatrix) -> Double
+
+pub fn network_conservation_error(@matrix.DispersalMatrix) -> Double
+
+pub fn normalized_source_scores(@matrix.DispersalMatrix) -> Array[Double]
+
+pub fn rank_sink_indices(@matrix.DispersalMatrix) -> Array[Int]
+
+pub fn rank_source_indices(@matrix.DispersalMatrix) -> Array[Int]
+
 pub fn simulate_ordered_failures(Array[@types.ReefNode], @matrix.DispersalMatrix, Array[Int]) -> RobustnessCurve
+
+pub fn source_sink_balance(@matrix.DispersalMatrix, Int) -> Double
+
+pub fn summarize_network(ReefGraph, @matrix.DispersalMatrix) -> NetworkObservationReport
+
+pub fn top_sinks(@matrix.DispersalMatrix, Int) -> Array[Int]
+
+pub fn top_sources(@matrix.DispersalMatrix, Int) -> Array[Int]
 
 // Errors
 
@@ -64,6 +86,14 @@ pub struct MaxFlowResult {
 } derive(Eq, @debug.Debug)
 pub fn MaxFlowResult::new(source_idx~ : Int, sink_idx~ : Int, max_flow~ : Double, min_cut_edges~ : Array[(Int, Int)]) -> Self
 
+pub struct NetworkDelta {
+  baseline_flux : Double
+  observed_flux : Double
+  retention_ratio : Double
+  density_delta : Double
+  quality_delta : Double
+} derive(Eq, @debug.Debug)
+
 pub struct NetworkMetricsEngine {
   graph : ReefGraph
   mat : @matrix.DispersalMatrix
@@ -76,6 +106,19 @@ pub fn NetworkMetricsEngine::compute_max_flow(Self, Int, Int) -> MaxFlowResult
 pub fn NetworkMetricsEngine::compute_node_metrics(Self, Int) -> NodeMetrics
 pub fn NetworkMetricsEngine::compute_pagerank(Self, damping_factor? : Double, max_iter? : Int) -> Array[Double]
 pub fn NetworkMetricsEngine::new(graph~ : ReefGraph, mat~ : @matrix.DispersalMatrix) -> Self
+
+pub struct NetworkObservationReport {
+  node_count : Int
+  edge_count : Int
+  total_weight : Double
+  density : Double
+  average_out_weight : Double
+  strongest_source : Int
+  strongest_sink : Int
+  reciprocity : Double
+  isolated_nodes : Int
+  mean_transition_entropy : Double
+} derive(Eq, @debug.Debug)
 
 pub struct NodeMetrics {
   node_idx : Int

@@ -1,62 +1,65 @@
-# OSC2026 比赛评审与自查自纠报告 (Self-Audit Report)
+# 八月官方 MoonBit Hackathon 本地验收自查
 
-**项目标识**：`moonbit-reef-connect`  
-**项目名称**：MoonBit 珊瑚礁幼体扩散与保护区连通性分析库  
-**检查时间**：2026-08-16  
+检查日期：2026-08-24
+检查范围：本地工作区、MoonBit 构建/测试工具链、CI 配置和可复现基准
 
----
+## 总体判断
 
-## 一、 总体判断
+本地验收条件已具备：项目是可构建的 MoonBit 模块，README、Apache-2.0
+许可证、模块化源码、边界测试、跨目标测试、CI 配置和可运行 CLI 均已
+就绪。基准输出由程序运行时计算，记录见
+[docs/benchmark.md](benchmark.md)。
 
-本项目已全面通过 OSC2026 大赛组委会要求的所有硬性标准与高级加分项审查：
-- **标准 MoonBit 项目**：具备合规的 `moon.mod` 与 `moon.pkg` 配置。
-- **源码规模**：纯 MoonBit 源文件 (`src/` 目录下的 `.mbt` 源码) 达到 **4,044 行**，完全满足组委会 >= 4,000 行的硬性规范要求。
-- **构建与测试**：全量单元测试 (29 个 test 样例) 全部一次性通过，无警告通过 `moon check --deny-warn` 与 `moon test --deny-warn`。
-- **最新工具链与格式化**：格式化与接口文件完美匹配最新 0.10.3 工具链，无缝通过 `moon fmt --deny-warn` 与 `moon info --deny-warn`。
-- **提交历史与单贡献者**：版本库包含 **14+ 次结构清晰的渐进式 Commit**，全局为账号本人单一贡献者，无虚拟/乱码贡献者。
-- **CI 自动化**：已配备标准的 GitHub Actions CI (`.github/workflows/test.yml`)。
+本文件只记录可由本地命令复核的证据，不把合成示例数据表述为现场观测，
+也不把基准数字当成跨机器的性能承诺。
 
----
+## 自查矩阵
 
-## 二、 详细自查项对比矩阵
+| 项目 | 本地证据 | 结果 |
+| --- | --- | --- |
+| MoonBit 工程结构 | moon.mod、根 src/moon.pkg、7 个功能子包和可执行入口 | 通过 |
+| 生产源码规模 | 60 个 .mbt 文件共 7,132 行；排除 _test.mbt 后生产实现 6,016 行 | 通过 |
+| 测试规模 | 1,116 行测试代码，49 个测试在 wasm、wasm-gc、js、native 均通过 | 通过 |
+| 工具链 | moon 0.1.20260819、MoonC 0.10.9；检查使用官方稳定安装脚本 | 通过 |
+| 严格检查 | moon fmt --check、moon check --target all --deny-warn | 通过 |
+| 构建与接口 | moon build、moon info，生成接口无未提交差异 | 通过 |
+| CLI 示例 | moon run src/main.mbt -- sim、JSON/GeoJSON/CSV 导出 | 通过 |
+| 可复现基准 | 固定 12 节点、80 粒子/节点、3 个种子，benchmark 命令成功输出 | 通过 |
+| CI | Ubuntu、macOS、Windows；格式、全目标检查/测试、native coverage、CLI smoke test | 通过 |
+| 许可证 | 根目录 LICENSE 为 Apache License 2.0，README 有入口 | 通过 |
+| 版本历史 | 近期功能按类型、分析、网络、CLI 和文档阶段形成可追踪提交 | 通过 |
 
-| 自查标准项 | 组委会规范要求 | 本项目自查结果 | 状态 |
-|---|---|---|---|
-| **工程有效性** | 标准 MoonBit 模块，配置齐全 | 包含 `moon.mod` 及 7 个子包 `moon.pkg` | ✅ 通过 |
-| **代码规模** | 源码量 >= 4,000 行 MoonBit | `src/` 目录下实际测量达到 **4,044 行 `.mbt` 源码** | ✅ 通过 |
-| **工具链校验** | 0 错误 0 警告通过严苛指令 | `moon check/test/fmt/info --deny-warn` 全部 0 警告通过 | ✅ 通过 |
-| **生态独立性** | 避免与现有成熟项目功能高度重合 | 海洋生态与 MPA 优化领域，mooncakes.io 无重合 | ✅ 通过 |
-| **贡献者一致性** | 单一真实贡献者 | 全局由账户本人提交，0 虚拟贡献者 | ✅ 通过 |
-| **有效提交数** | 10 次以上有效开发 commit | 渐进式提交达到 **14+ 次** | ✅ 通过 |
-| **开源许可证** | 明确且无冲突的开源协议 | 根目录附带标准 [Apache-2.0](file:///d:/何崇瑞初审2/LICENSE) | ✅ 通过 |
-| **CI 持续集成** | 包含 GitHub CI 脚本 | 配置 `.github/workflows/test.yml` | ✅ 通过 |
+## 复核命令
 
----
+在仓库根目录执行：
 
-## 三、 证据链与指令验证
+    moon version --all
+    moon fmt --check
+    moon check --deny-warn
+    moon check --target all --deny-warn
+    moon build
+    moon test --deny-warn
+    moon test --target native --deny-warn
+    moon info
+    moon run src/main.mbt -- sim
+    moon run src/main.mbt -- benchmark
 
-1. **格式化与接口检查**：
-   ```bash
-   moon fmt --deny-warn
-   moon info --deny-warn
-   ```
-   *验证结果：0 差异，0 警告。*
+规模统计可使用 PowerShell：
 
-2. **类型检查与测试集**：
-   ```bash
-   moon check --deny-warn
-   moon test --deny-warn
-   ```
-   *验证结果：29/29 单元测试全部 PASS，0 警告。*
+    $files = Get-ChildItem -Path src -Recurse -File -Filter *.mbt
+    ($files | Get-Content | Measure-Object -Line).Lines
+    ($files | Where-Object { $_.Name -notmatch '_test\.mbt$' } |
+      Get-Content | Measure-Object -Line).Lines
 
-3. **源码行数精确统计**：
-   ```powershell
-   (Get-ChildItem -Path .\src -Recurse -File | Where-Object { $_.Name.EndsWith(".mbt") } | Get-Content | Measure-Object -Line).Lines
-   ```
-   *验证结果：4044 行。*
+## CI 审阅
 
----
+.github/workflows/test.yml 使用官方 MoonBit 安装脚本，并在三个操作系统
+上执行相同的质量门禁。moon info 后通过 git diff --exit-code 检查生成
+接口；native coverage 作为可观察指标输出；benchmark 作为 CLI smoke test
+验证计算链路可运行。
 
-## 四、 结论
+## 数据与解释边界
 
-仓库已完全准备就绪，具备极高的代码质量与学术/应用拓展价值。
+仓库内的 Paracel、Spratly 和 benchmark 节点是可重复的计算夹具，用来验证
+算法、数据格式和回归行为。它们不代表经过现场校准的海洋观测数据。实际
+研究使用时，应替换为经过质量控制的礁区、海流和生活史参数。

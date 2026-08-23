@@ -10,6 +10,8 @@ import {
 // Values
 pub fn compute_absorbing_markov_chain(DispersalMatrix, Array[Int]) -> MarkovChainResult
 
+pub fn compute_absorption_profile(DispersalMatrix, Int, Array[Int], max_steps? : Int) -> AbsorptionProfile
+
 pub fn compute_jacobi_eigensystem(DispersalMatrix, max_iter? : Int, tolerance? : Double) -> EigenSystemResult
 
 pub fn compute_lu_decomposition(DispersalMatrix) -> LUDecompositionResult
@@ -18,15 +20,51 @@ pub fn compute_matrix_inverse(DispersalMatrix) -> DispersalMatrix
 
 pub fn compute_qr_decomposition(DispersalMatrix) -> QRDecompositionResult
 
+pub fn distribution_distance(Array[Double], Array[Double]) -> Double
+
+pub fn distribution_entropy(Array[Double]) -> Double
+
+pub fn distribution_mean_state(Array[Double]) -> Double
+
+pub fn distribution_variance_state(Array[Double]) -> Double
+
+pub fn expected_hitting_time(DispersalMatrix, Int, Int, max_steps? : Int) -> Double
+
+pub fn exported_distribution(DispersalMatrix, Array[Double]) -> Array[Double]
+
+pub fn is_probability_vector(Array[Double], tolerance? : Double) -> Bool
+
+pub fn mean_transition_entropy(DispersalMatrix) -> Double
+
+pub fn mixing_time(DispersalMatrix, tolerance? : Double, max_steps? : Int) -> Int
+
+pub fn normalize_probability_vector(Array[Double]) -> Array[Double]
+
+pub fn propagate_distribution(DispersalMatrix, Array[Double], Int) -> DistributionSummary
+
 pub fn propagate_generations(DispersalMatrix, Int) -> DispersalMatrix
 
+pub fn row_transition_entropy(DispersalMatrix, Int) -> Double
+
 pub fn solve_linear_system_lu(LUDecompositionResult, Array[Double]) -> Array[Double]
+
+pub fn stationary_distribution(DispersalMatrix, iterations? : Int) -> Array[Double]
+
+pub fn unresolved_mass_after(DispersalMatrix, Int, Array[Int], Int) -> Double
 
 pub fn validate_transition_matrix(DispersalMatrix, tolerance? : Double) -> MatrixDiagnostics
 
 // Errors
 
 // Types and methods
+pub struct AbsorptionProfile {
+  absorption_probabilities : Array[Double]
+  absorbed_mass : Double
+  unresolved_mass : Double
+  expected_steps : Double
+  steps : Int
+} derive(Eq, @debug.Debug)
+
 pub struct DispersalMatrix {
   num_reefs : Int
   values : Array[Double]
@@ -42,6 +80,14 @@ pub fn DispersalMatrix::power(Self, Int) -> Self
 pub fn DispersalMatrix::row_normalize(Self) -> Self
 pub fn DispersalMatrix::self_retention(Self, Int) -> Double
 pub fn DispersalMatrix::set(Self, Int, Int, Double) -> Unit
+
+pub struct DistributionSummary {
+  values : Array[Double]
+  total_mass : Double
+  entropy : Double
+  max_state : Int
+  steps : Int
+} derive(Eq, @debug.Debug)
 
 pub struct EigenSystemResult {
   eigenvalues : Array[Double]
