@@ -2,38 +2,66 @@ name: MoonBit CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
-  check-and-test:
-    runs-on: ubuntu-latest
+  check:
+    name: MoonBit (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Setup MoonBit Toolchain
-        uses: moonbit-community/setup-moonbit@v1
+      - name: Install MoonBit on Unix
+        if: ${{ matrix.os != 'windows-latest' }}
+        shell: bash
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: Verify MoonBit Version
+      - name: Install MoonBit on Windows
+        if: ${{ matrix.os == 'windows-latest' }}
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+          irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
+          "$HOME/.moon/bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Verify stable toolchain
         run: moon version --all
 
-      - name: Type Check Project (--deny-warn)
-        run: moon check --deny-warn
+      - name: Check formatting
+        run: moon fmt --check
 
-      - name: Run Unit Tests (--deny-warn)
-        run: moon test --deny-warn
+      - name: Check all stable targets
+        run: moon check --target all --deny-warn
 
-      - name: Check Code Formatting
-        run: |
-          moon fmt
-          git diff --exit-code
-
-      - name: Check Generated Interface Specs
+      - name: Check generated interfaces
+        shell: bash
         run: |
           moon info
           git diff --exit-code
 
-      - name: Execute Main CLI Entrypoint
+      - name: Run all stable target tests
+        run: moon test --target all --deny-warn
+
+      - name: Run native coverage
+        shell: bash
+        run: |
+          moon test --target native --deny-warn --enable-coverage
+          moon coverage report -f summary
+          moon coverage analyze
+
+      - name: Run CLI smoke test
         run: moon run src/main.mbt -- sim

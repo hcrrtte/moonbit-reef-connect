@@ -39,7 +39,7 @@ pub fn generate_executive_report(
 
   sb.write_string("\n## 3. 海洋保护区 (MPA) 优先度选择优化方案\n")
   sb.write_string(
-    "- **建议保护区组合节点**：\{to_repr(mpa_set.selected_node_indices)}\n",
+    "- **建议保护区组合节点**：\{Repr(mpa_set.selected_node_indices)}\n",
   )
   sb.write_string(
     "- **保护区总覆盖面积**：\{mpa_set.total_area_km2} km²\n",
@@ -59,7 +59,7 @@ pub fn generate_executive_report(
     "- **连通性保留率**：\{stress_report.retention_ratio * 100.0}%\n",
   )
   sb.write_string(
-    "- **关键生态易感跳石斑块**：\{to_repr(stress_report.critical_vulnerable_nodes)}\n",
+    "- **关键生态易感跳石斑块**：\{Repr(stress_report.critical_vulnerable_nodes)}\n",
   )
 
   sb.to_string()

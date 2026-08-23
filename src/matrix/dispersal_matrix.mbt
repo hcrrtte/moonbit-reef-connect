@@ -1,21 +1,24 @@
-///| Dense square transition matrix representing larval dispersal probabilities between reef nodes
+///|
+/// Dense square transition matrix representing larval dispersal probabilities between reef nodes
 pub struct DispersalMatrix {
   num_reefs : Int
   values : Array[Double]
 } derive(Debug, Eq)
 
-///| Creates an empty N x N dispersal matrix
+///|
+/// Creates an empty N x N dispersal matrix
 pub fn DispersalMatrix::new(num_reefs : Int) -> DispersalMatrix {
   let count = num_reefs * num_reefs
   let values = Array::make(count, 0.0)
   { num_reefs, values }
 }
 
-///| Gets element at row i (source) and col j (destination)
+///|
+/// Gets element at row i (source) and col j (destination)
 pub fn DispersalMatrix::get(
   self : DispersalMatrix,
   row : Int,
-  col : Int
+  col : Int,
 ) -> Double {
   if row >= 0 && row < self.num_reefs && col >= 0 && col < self.num_reefs {
     self.values[row * self.num_reefs + col]
@@ -24,26 +27,32 @@ pub fn DispersalMatrix::get(
   }
 }
 
-///| Sets element at row i (source) and col j (destination)
+///|
+/// Sets element at row i (source) and col j (destination)
 pub fn DispersalMatrix::set(
   self : DispersalMatrix,
   row : Int,
   col : Int,
-  val : Double
+  val : Double,
 ) -> Unit {
   if row >= 0 && row < self.num_reefs && col >= 0 && col < self.num_reefs {
     self.values[row * self.num_reefs + col] = val
   }
 }
 
-///| Constructs dispersal matrix from simulation tally results
+///|
+/// Constructs dispersal matrix from simulation tally results
 pub fn DispersalMatrix::from_simulation_result(
   res : @simulation.SimulationResult,
-  particles_per_reef : Int
+  particles_per_reef : Int,
 ) -> DispersalMatrix {
   let mat = DispersalMatrix::new(res.num_reefs)
   let n = res.num_reefs
-  let denom = if particles_per_reef > 0 { particles_per_reef.to_double() } else { 1.0 }
+  let denom = if particles_per_reef > 0 {
+    particles_per_reef.to_double()
+  } else {
+    1.0
+  }
 
   for i in 0..<n {
     for j in 0..<n {
@@ -54,9 +63,10 @@ pub fn DispersalMatrix::from_simulation_result(
   mat
 }
 
-///| Performs row-normalization (stochastic transition matrix where each row sums to 1.0)
+///|
+/// Performs row-normalization (stochastic transition matrix where each row sums to 1.0)
 pub fn DispersalMatrix::row_normalize(
-  self : DispersalMatrix
+  self : DispersalMatrix,
 ) -> DispersalMatrix {
   let res = DispersalMatrix::new(self.num_reefs)
   let n = self.num_reefs
@@ -73,18 +83,20 @@ pub fn DispersalMatrix::row_normalize(
   res
 }
 
-///| Computes local self-retention rate P(i -> i)
+///|
+/// Computes local self-retention rate P(i -> i)
 pub fn DispersalMatrix::self_retention(
   self : DispersalMatrix,
-  idx : Int
+  idx : Int,
 ) -> Double {
   self.get(idx, idx)
 }
 
-///| Computes local recruitment ratio P(i -> i) / Sum_k P(k -> i)
+///|
+/// Computes local recruitment ratio P(i -> i) / Sum_k P(k -> i)
 pub fn DispersalMatrix::local_recruitment(
   self : DispersalMatrix,
-  idx : Int
+  idx : Int,
 ) -> Double {
   let mut total_inflow = 0.0
   let n = self.num_reefs
@@ -98,10 +110,11 @@ pub fn DispersalMatrix::local_recruitment(
   }
 }
 
-///| Computes connectivity diversity (Shannon Entropy of larval export distribution for source reef i)
+///|
+/// Computes connectivity diversity (Shannon Entropy of larval export distribution for source reef i)
 pub fn DispersalMatrix::connectivity_entropy(
   self : DispersalMatrix,
-  source_idx : Int
+  source_idx : Int,
 ) -> Double {
   let n = self.num_reefs
   let mut row_sum = 0.0
@@ -122,10 +135,11 @@ pub fn DispersalMatrix::connectivity_entropy(
   entropy
 }
 
-///| Multiplies two dispersal matrices A * B
+///|
+/// Multiplies two dispersal matrices A * B
 pub fn DispersalMatrix::multiply(
   self : DispersalMatrix,
-  other : DispersalMatrix
+  other : DispersalMatrix,
 ) -> DispersalMatrix {
   let n = self.num_reefs
   let res = DispersalMatrix::new(n)
@@ -144,8 +158,12 @@ pub fn DispersalMatrix::multiply(
   res
 }
 
-///| Computes matrix power P^k for multi-generational connectivity
-pub fn DispersalMatrix::power(self : DispersalMatrix, k : Int) -> DispersalMatrix {
+///|
+/// Computes matrix power P^k for multi-generational connectivity
+pub fn DispersalMatrix::power(
+  self : DispersalMatrix,
+  k : Int,
+) -> DispersalMatrix {
   if k <= 1 {
     return self
   }
@@ -156,10 +174,11 @@ pub fn DispersalMatrix::power(self : DispersalMatrix, k : Int) -> DispersalMatri
   res
 }
 
-///| Computes dominant eigenvalue via Power Iteration
+///|
+/// Computes dominant eigenvalue via Power Iteration
 pub fn DispersalMatrix::dominant_eigenvalue(
   self : DispersalMatrix,
-  max_iter? : Int = 50
+  max_iter? : Int = 50,
 ) -> Double {
   let n = self.num_reefs
   if n == 0 {

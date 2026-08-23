@@ -1,4 +1,5 @@
-///| Result of Edmonds-Karp Maximum Larval Flow & Minimum Cut analysis
+///|
+/// Result of Edmonds-Karp Maximum Larval Flow & Minimum Cut analysis
 pub struct MaxFlowResult {
   source_idx : Int
   sink_idx : Int
@@ -6,24 +7,30 @@ pub struct MaxFlowResult {
   min_cut_edges : Array[(Int, Int)]
 } derive(Debug, Eq)
 
-///| Creates MaxFlow Result
+///|
+/// Creates MaxFlow Result
 pub fn MaxFlowResult::new(
   source_idx~ : Int,
   sink_idx~ : Int,
   max_flow~ : Double,
-  min_cut_edges~ : Array[(Int, Int)]
+  min_cut_edges~ : Array[(Int, Int)],
 ) -> MaxFlowResult {
   { source_idx, sink_idx, max_flow, min_cut_edges }
 }
 
-///| Computes Maximum Larval Transport Capacity (Edmonds-Karp BFS Shortest Augmenting Path Algorithm)
+///|
+/// Computes Maximum Larval Transport Capacity (Edmonds-Karp BFS Shortest Augmenting Path Algorithm)
 pub fn NetworkMetricsEngine::compute_max_flow(
   self : NetworkMetricsEngine,
   source_idx : Int,
-  sink_idx : Int
+  sink_idx : Int,
 ) -> MaxFlowResult {
   let n = self.graph.num_nodes
-  if source_idx < 0 || source_idx >= n || sink_idx < 0 || sink_idx >= n || source_idx == sink_idx {
+  if source_idx < 0 ||
+    source_idx >= n ||
+    sink_idx < 0 ||
+    sink_idx >= n ||
+    source_idx == sink_idx {
     return MaxFlowResult::new(source_idx~, sink_idx~, max_flow=0.0, min_cut_edges=[])
   }
 
@@ -121,5 +128,10 @@ pub fn NetworkMetricsEngine::compute_max_flow(
     }
   }
 
-  MaxFlowResult::new(source_idx~, sink_idx~, max_flow=total_max_flow, min_cut_edges=min_cut)
+  MaxFlowResult::new(
+    source_idx~,
+    sink_idx~,
+    max_flow=total_max_flow,
+    min_cut_edges=min_cut,
+  )
 }

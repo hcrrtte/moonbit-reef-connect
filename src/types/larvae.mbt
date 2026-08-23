@@ -1,4 +1,5 @@
-///| Larval developmental stages from release to settlement
+///|
+/// Larval developmental stages from release to settlement
 pub enum DevelopmentalStage {
   Embryo
   EarlyPlanula
@@ -7,7 +8,8 @@ pub enum DevelopmentalStage {
   SettledPolyp
 } derive(Debug, Eq)
 
-///| Biological life-history traits for pelagic coral larvae
+///|
+/// Biological life-history traits for pelagic coral larvae
 pub struct LarvalTraits {
   species_name : String
   pld_min_days : Double
@@ -20,7 +22,8 @@ pub struct LarvalTraits {
   thermal_tolerance_range : Double
 } derive(Debug, Eq)
 
-///| Default construct larval traits for acropora corals
+///|
+/// Default construct larval traits for acropora corals
 pub fn LarvalTraits::acropora_default() -> LarvalTraits {
   {
     species_name: "Acropora millepora",
@@ -35,7 +38,8 @@ pub fn LarvalTraits::acropora_default() -> LarvalTraits {
   }
 }
 
-///| Default construct larval traits for broadcast spawning corals (e.g. Porites)
+///|
+/// Default construct larval traits for broadcast spawning corals (e.g. Porites)
 pub fn LarvalTraits::porites_default() -> LarvalTraits {
   {
     species_name: "Porites lutea",
@@ -50,8 +54,13 @@ pub fn LarvalTraits::porites_default() -> LarvalTraits {
   }
 }
 
-///| Computes developmental stage based on larval age in days and settlement status
-pub fn LarvalTraits::get_developmental_stage(self : LarvalTraits, age_days : Double, is_settled? : Bool = false) -> DevelopmentalStage {
+///|
+/// Computes developmental stage based on larval age in days and settlement status
+pub fn LarvalTraits::get_developmental_stage(
+  self : LarvalTraits,
+  age_days : Double,
+  is_settled? : Bool = false,
+) -> DevelopmentalStage {
   if is_settled {
     SettledPolyp
   } else if age_days < 1.0 {
@@ -65,11 +74,12 @@ pub fn LarvalTraits::get_developmental_stage(self : LarvalTraits, age_days : Dou
   }
 }
 
-///| Computes cumulative survival rate after drifting for `age_days` under ambient temperature
+///|
+/// Computes cumulative survival rate after drifting for `age_days` under ambient temperature
 pub fn LarvalTraits::survival_rate(
   self : LarvalTraits,
   age_days : Double,
-  ambient_temp_celsius? : Double = 28.0
+  ambient_temp_celsius? : Double = 28.0,
 ) -> Double {
   if age_days < 0.0 {
     1.0
@@ -94,10 +104,11 @@ pub fn LarvalTraits::survival_rate(
   }
 }
 
-///| Computes larval competency probability for settlement at age_days
+///|
+/// Computes larval competency probability for settlement at age_days
 pub fn LarvalTraits::competency_probability(
   self : LarvalTraits,
-  age_days : Double
+  age_days : Double,
 ) -> Double {
   if age_days < self.pld_min_days || age_days > self.pld_max_days {
     0.0
@@ -112,10 +123,18 @@ pub fn LarvalTraits::competency_probability(
   }
 }
 
-///| Target diel vertical migration (DVM) depth at hour_of_day (0 to 24)
-pub fn LarvalTraits::target_dvm_depth(self : LarvalTraits, hour_of_day : Double) -> Double {
+///|
+/// Target diel vertical migration (DVM) depth at hour_of_day (0 to 24)
+pub fn LarvalTraits::target_dvm_depth(
+  self : LarvalTraits,
+  hour_of_day : Double,
+) -> Double {
   let pi = 3.14159265358979323846
   let cycle = cos(hour_of_day / 24.0 * 2.0 * pi)
   let depth = self.vertical_migration_depth_m * (1.0 + cycle) / 2.0
-  if depth < 0.5 { 0.5 } else { depth }
+  if depth < 0.5 {
+    0.5
+  } else {
+    depth
+  }
 }

@@ -1,4 +1,5 @@
-///| Unit tests for JSON/CSV/GeoJSON/HTML export and executive report generator
+///|
+/// Unit tests for JSON/CSV/GeoJSON/HTML export and executive report generator
 test "json and csv export for reefs and matrix" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -29,6 +30,7 @@ test "json and csv export for reefs and matrix" {
   assert_true(network_geojson.length() > 0)
 }
 
+///|
 test "executive report and html dashboard generation" {
   let r1 = @types.ReefNode::new(
     id=1,

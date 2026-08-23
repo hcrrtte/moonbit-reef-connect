@@ -90,4 +90,3 @@ pub fn SparseCSR::transpose(Self) -> Self
 // Type aliases
 
 // Traits
-

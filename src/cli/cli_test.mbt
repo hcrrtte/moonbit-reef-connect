@@ -1,4 +1,5 @@
-///| Unit tests for CLI dispatcher and sample analysis pipeline
+///|
+/// Unit tests for CLI dispatcher and sample analysis pipeline
 test "cli sample dataset generation and report execution" {
   let reefs = generate_sample_paracel_reefs()
   assert_eq(reefs.length(), 5)

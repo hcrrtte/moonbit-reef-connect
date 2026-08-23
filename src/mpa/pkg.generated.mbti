@@ -65,4 +65,3 @@ pub fn SimulatedAnnealingOptimizer::optimize(Self, seed? : Int) -> MPACandidateS
 // Type aliases
 
 // Traits
-

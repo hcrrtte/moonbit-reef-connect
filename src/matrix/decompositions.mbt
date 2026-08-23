@@ -1,20 +1,23 @@
-///| Result of LU Matrix Decomposition with partial pivoting
+///|
+/// Result of LU Matrix Decomposition with partial pivoting
 pub struct LUDecompositionResult {
   l : DispersalMatrix
   u : DispersalMatrix
   pivot_indices : Array[Int]
 } derive(Debug, Eq)
 
-///| Creates LU Result
+///|
+/// Creates LU Result
 pub fn LUDecompositionResult::new(
   l~ : DispersalMatrix,
   u~ : DispersalMatrix,
-  pivot_indices~ : Array[Int]
+  pivot_indices~ : Array[Int],
 ) -> LUDecompositionResult {
   { l, u, pivot_indices }
 }
 
-///| Solves LU Decomposition PA = L * U for dense connectivity matrix A
+///|
+/// Solves LU Decomposition PA = L * U for dense connectivity matrix A
 pub fn compute_lu_decomposition(mat : DispersalMatrix) -> LUDecompositionResult {
   let n = mat.num_reefs
   let l = DispersalMatrix::new(n)
@@ -73,10 +76,11 @@ pub fn compute_lu_decomposition(mat : DispersalMatrix) -> LUDecompositionResult 
   LUDecompositionResult::new(l~, u~, pivot_indices=pivots)
 }
 
-///| Solves linear system A * x = b using LU Decomposition
+///|
+/// Solves linear system A * x = b using LU Decomposition
 pub fn solve_linear_system_lu(
   lu : LUDecompositionResult,
-  b : Array[Double]
+  b : Array[Double],
 ) -> Array[Double] {
   let n = lu.l.num_reefs
   let y = Array::make(n, 0.0)

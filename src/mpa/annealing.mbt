@@ -1,4 +1,5 @@
-///| Simulated Annealing (SA) Optimizer for Marine Protected Area portfolio design
+///|
+/// Simulated Annealing (SA) Optimizer for Marine Protected Area portfolio design
 pub struct SimulatedAnnealingOptimizer {
   optimizer : MPAOptimizer
   initial_temp : Double
@@ -6,20 +7,22 @@ pub struct SimulatedAnnealingOptimizer {
   max_iterations : Int
 } derive(Debug, Eq)
 
-///| Creates SA Optimizer
+///|
+/// Creates SA Optimizer
 pub fn SimulatedAnnealingOptimizer::new(
   optimizer~ : MPAOptimizer,
   initial_temp? : Double = 100.0,
   cooling_rate? : Double = 0.95,
-  max_iterations? : Int = 100
+  max_iterations? : Int = 100,
 ) -> SimulatedAnnealingOptimizer {
   { optimizer, initial_temp, cooling_rate, max_iterations }
 }
 
-///| Executes Simulated Annealing optimization for MPA candidate selection
+///|
+/// Executes Simulated Annealing optimization for MPA candidate selection
 pub fn SimulatedAnnealingOptimizer::optimize(
   self : SimulatedAnnealingOptimizer,
-  seed? : Int = 999
+  seed? : Int = 999,
 ) -> MPACandidateSet {
   let reefs = self.optimizer.reefs
   let n = reefs.length()
@@ -43,7 +46,9 @@ pub fn SimulatedAnnealingOptimizer::optimize(
     sel
   }
 
-  let mut current_score = self.optimizer.evaluate_portfolio_score(get_selected_indices(current_solution))
+  let mut current_score = self.optimizer.evaluate_portfolio_score(
+    get_selected_indices(current_solution),
+  )
   let best_solution = Array::make(n, false)
   for i in 0..<n {
     best_solution[i] = current_solution[i]
@@ -62,7 +67,9 @@ pub fn SimulatedAnnealingOptimizer::optimize(
     let toggle_idx = rng.next_int() % n
     neighbor[toggle_idx] = !neighbor[toggle_idx]
 
-    let neighbor_score = self.optimizer.evaluate_portfolio_score(get_selected_indices(neighbor))
+    let neighbor_score = self.optimizer.evaluate_portfolio_score(
+      get_selected_indices(neighbor),
+    )
     let delta = neighbor_score - current_score
 
     // Metropolis acceptance criterion: P = exp(delta / T)

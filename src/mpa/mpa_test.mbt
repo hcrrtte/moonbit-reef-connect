@@ -1,4 +1,5 @@
-///| Unit tests for MPA constraints, optimizers, simulated annealing, and stress testing
+///|
+/// Unit tests for MPA constraints, optimizers, simulated annealing, and stress testing
 test "mpa candidate evaluation and greedy optimizer" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -37,6 +38,7 @@ test "mpa candidate evaluation and greedy optimizer" {
   assert_true(res_greedy.fitness_score > 0.0)
 }
 
+///|
 test "genetic algorithm mpa optimization" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -71,11 +73,18 @@ test "genetic algorithm mpa optimization" {
 
   assert_true(res_ga.total_area_km2 <= 30.0)
 
-  let sa_opt = SimulatedAnnealingOptimizer::new(optimizer~, initial_temp=50.0, max_iterations=20)
+  let sa_opt = SimulatedAnnealingOptimizer::new(
+    optimizer~,
+    initial_temp=50.0,
+    max_iterations=20,
+  )
   let res_sa = sa_opt.optimize(seed=77)
-  assert_true(res_sa.total_area_km2 <= 30.0 || res_sa.selected_node_indices.length() >= 0)
+  assert_true(
+    res_sa.total_area_km2 <= 30.0 || res_sa.selected_node_indices.length() >= 0,
+  )
 }
 
+///|
 test "network stress testing patch loss simulation" {
   let r1 = @types.ReefNode::new(
     id=1,

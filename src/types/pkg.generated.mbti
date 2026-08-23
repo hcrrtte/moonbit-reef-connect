@@ -220,4 +220,3 @@ pub fn Vector3D::scale(Self, Double) -> Self
 // Type aliases
 
 // Traits
-

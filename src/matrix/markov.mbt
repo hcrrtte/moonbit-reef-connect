@@ -1,24 +1,23 @@
-///| Absorbing Markov Chain connectivity analysis helper
+///|
+/// Absorbing Markov Chain connectivity analysis helper
 pub struct MarkovChainResult {
   fundamental_matrix : DispersalMatrix
   absorption_probabilities : DispersalMatrix
   mean_first_passage_time : DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates Markov Chain Result
+///|
+/// Creates Markov Chain Result
 pub fn MarkovChainResult::new(
   fundamental_matrix~ : DispersalMatrix,
   absorption_probabilities~ : DispersalMatrix,
-  mean_first_passage_time~ : DispersalMatrix
+  mean_first_passage_time~ : DispersalMatrix,
 ) -> MarkovChainResult {
-  {
-    fundamental_matrix,
-    absorption_probabilities,
-    mean_first_passage_time,
-  }
+  { fundamental_matrix, absorption_probabilities, mean_first_passage_time }
 }
 
-///| Computes inverse of a square matrix using Gauss-Jordan elimination
+///|
+/// Computes inverse of a square matrix using Gauss-Jordan elimination
 pub fn compute_matrix_inverse(mat : DispersalMatrix) -> DispersalMatrix {
   let n = mat.num_reefs
   let aug = Array::make(n, [])
@@ -50,7 +49,11 @@ pub fn compute_matrix_inverse(mat : DispersalMatrix) -> DispersalMatrix {
     }
 
     let pivot = aug[i][i]
-    let scale = if @types.abs(pivot) > 0.000000000001 { 1.0 / pivot } else { 0.0 }
+    let scale = if @types.abs(pivot) > 0.000000000001 {
+      1.0 / pivot
+    } else {
+      0.0
+    }
     for j in 0..<(2 * n) {
       aug[i][j] = aug[i][j] * scale
     }
@@ -74,10 +77,11 @@ pub fn compute_matrix_inverse(mat : DispersalMatrix) -> DispersalMatrix {
   inv
 }
 
-///| Solves Fundamental Matrix N = (I - Q)^(-1) for transient reef transition states
+///|
+/// Solves Fundamental Matrix N = (I - Q)^(-1) for transient reef transition states
 pub fn compute_absorbing_markov_chain(
   transition_mat : DispersalMatrix,
-  absorbing_states : Array[Int]
+  absorbing_states : Array[Int],
 ) -> MarkovChainResult {
   let n = transition_mat.num_reefs
   let is_absorbing = Array::make(n, false)

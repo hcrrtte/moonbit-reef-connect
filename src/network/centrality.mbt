@@ -1,21 +1,24 @@
-///| Result of HITS (Hubs and Authorities) centrality algorithm
+///|
+/// Result of HITS (Hubs and Authorities) centrality algorithm
 pub struct HITSResult {
   hub_scores : Array[Double]
   authority_scores : Array[Double]
 } derive(Debug, Eq)
 
-///| Creates HITS Result
+///|
+/// Creates HITS Result
 pub fn HITSResult::new(
   hub_scores~ : Array[Double],
-  authority_scores~ : Array[Double]
+  authority_scores~ : Array[Double],
 ) -> HITSResult {
   { hub_scores, authority_scores }
 }
 
-///| Computes HITS Hubs (Source larval exporter) and Authorities (Sink larval importer) centrality
+///|
+/// Computes HITS Hubs (Source larval exporter) and Authorities (Sink larval importer) centrality
 pub fn NetworkMetricsEngine::compute_hits_centrality(
   self : NetworkMetricsEngine,
-  max_iter? : Int = 30
+  max_iter? : Int = 30,
 ) -> HITSResult {
   let n = self.graph.num_nodes
   if n == 0 {
@@ -66,10 +69,11 @@ pub fn NetworkMetricsEngine::compute_hits_centrality(
   HITSResult::new(hub_scores=hubs, authority_scores=auths)
 }
 
-///| Computes Eigenvector Centrality of directed reef network
+///|
+/// Computes Eigenvector Centrality of directed reef network
 pub fn NetworkMetricsEngine::compute_eigenvector_centrality(
   self : NetworkMetricsEngine,
-  max_iter? : Int = 50
+  max_iter? : Int = 50,
 ) -> Array[Double] {
   let n = self.graph.num_nodes
   if n == 0 {
@@ -99,10 +103,11 @@ pub fn NetworkMetricsEngine::compute_eigenvector_centrality(
   x
 }
 
-///| Computes Local Clustering Coefficient for node u
+///|
+/// Computes Local Clustering Coefficient for node u
 pub fn NetworkMetricsEngine::compute_clustering_coefficient(
   self : NetworkMetricsEngine,
-  u : Int
+  u : Int,
 ) -> Double {
   let n = self.graph.num_nodes
   if u < 0 || u >= n {
@@ -137,9 +142,10 @@ pub fn NetworkMetricsEngine::compute_clustering_coefficient(
   links / (k.to_double() * (k - 1).to_double())
 }
 
-///| Computes All-Pairs Shortest Path Distance Matrix using Floyd-Warshall Algorithm
+///|
+/// Computes All-Pairs Shortest Path Distance Matrix using Floyd-Warshall Algorithm
 pub fn NetworkMetricsEngine::compute_floyd_warshall_distances(
-  self : NetworkMetricsEngine
+  self : NetworkMetricsEngine,
 ) -> @matrix.DispersalMatrix {
   let n = self.graph.num_nodes
   let dist = @matrix.DispersalMatrix::new(n)

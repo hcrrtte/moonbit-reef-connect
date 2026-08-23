@@ -1,4 +1,5 @@
-///| Unit tests for dispersal matrices, sparse CSR, hydro distance, eigensystems, markov chains, and LU
+///|
+/// Unit tests for dispersal matrices, sparse CSR, hydro distance, eigensystems, markov chains, and LU
 test "dispersal matrix basic operations" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 0.4)
@@ -17,6 +18,7 @@ test "dispersal matrix basic operations" {
   assert_true(entropy > 0.0)
 }
 
+///|
 test "matrix multiplication and power" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 0.5)
@@ -28,6 +30,7 @@ test "matrix multiplication and power" {
   assert_eq(p2.get(0, 0), 0.5)
 }
 
+///|
 test "sparse csr matrix conversion and multiply" {
   let mat = DispersalMatrix::new(3)
   mat.set(0, 1, 0.8)
@@ -47,6 +50,7 @@ test "sparse csr matrix conversion and multiply" {
   assert_true(@types.abs(y_t[0] - 2.7) < 0.000001)
 }
 
+///|
 test "hydro distance matrix computation" {
   let box = @types.BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = @types.FlowField::generate_coastal_jet(bounds=box, nx=10, ny=10)
@@ -69,6 +73,7 @@ test "hydro distance matrix computation" {
   assert_true(hydro.get_resistance(0, 1) > 0.0)
 }
 
+///|
 test "jacobi eigensystem and qr decomposition" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 2.0)
@@ -83,6 +88,7 @@ test "jacobi eigensystem and qr decomposition" {
   assert_true(qr.r.get(0, 0) > 0.0)
 }
 
+///|
 test "matrix inverse and markov chain absorption" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 2.0)
@@ -104,6 +110,7 @@ test "matrix inverse and markov chain absorption" {
   assert_true(mc.fundamental_matrix.num_reefs == 2)
 }
 
+///|
 test "lu decomposition and linear system solver" {
   let mat = DispersalMatrix::new(2)
   mat.set(0, 0, 4.0)

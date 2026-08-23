@@ -21,4 +21,3 @@ pub fn run_full_analysis_report() -> String
 // Type aliases
 
 // Traits
-

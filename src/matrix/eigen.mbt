@@ -1,22 +1,25 @@
-///| Jacobi Eigenvalue Algorithm for symmetric dispersal connectivity matrices
+///|
+/// Jacobi Eigenvalue Algorithm for symmetric dispersal connectivity matrices
 pub struct EigenSystemResult {
   eigenvalues : Array[Double]
   eigenvectors : DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates Eigensystem Result
+///|
+/// Creates Eigensystem Result
 pub fn EigenSystemResult::new(
   eigenvalues~ : Array[Double],
-  eigenvectors~ : DispersalMatrix
+  eigenvectors~ : DispersalMatrix,
 ) -> EigenSystemResult {
   { eigenvalues, eigenvectors }
 }
 
-///| Solves eigenvalues and eigenvectors using Jacobi Rotation Algorithm for symmetric matrices
+///|
+/// Solves eigenvalues and eigenvectors using Jacobi Rotation Algorithm for symmetric matrices
 pub fn compute_jacobi_eigensystem(
   mat : DispersalMatrix,
   max_iter? : Int = 100,
-  tolerance? : Double = 0.000001
+  tolerance? : Double = 0.000001,
 ) -> EigenSystemResult {
   let n = mat.num_reefs
   let a = DispersalMatrix::new(n)
@@ -102,21 +105,24 @@ pub fn compute_jacobi_eigensystem(
   EigenSystemResult::new(eigenvalues=evalues, eigenvectors=v)
 }
 
-///| Result of QR Matrix Decomposition
+///|
+/// Result of QR Matrix Decomposition
 pub struct QRDecompositionResult {
   q : DispersalMatrix
   r : DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates QR Result
+///|
+/// Creates QR Result
 pub fn QRDecompositionResult::new(
   q~ : DispersalMatrix,
-  r~ : DispersalMatrix
+  r~ : DispersalMatrix,
 ) -> QRDecompositionResult {
   { q, r }
 }
 
-///| Performs Gram-Schmidt QR Decomposition A = Q * R
+///|
+/// Performs Gram-Schmidt QR Decomposition A = Q * R
 pub fn compute_qr_decomposition(mat : DispersalMatrix) -> QRDecompositionResult {
   let n = mat.num_reefs
   let q = DispersalMatrix::new(n)

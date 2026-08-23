@@ -98,4 +98,3 @@ pub fn ReefGraph::new(Array[@types.ReefNode]) -> Self
 // Type aliases
 
 // Traits
-

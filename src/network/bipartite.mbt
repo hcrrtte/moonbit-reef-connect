@@ -1,24 +1,27 @@
-///| Bipartite Source-Sink projection network model
+///|
+/// Bipartite Source-Sink projection network model
 pub struct BipartiteReefProjection {
   source_nodes : Array[Int]
   sink_nodes : Array[Int]
   bipartite_matrix : @matrix.DispersalMatrix
 } derive(Debug, Eq)
 
-///| Creates Bipartite Projection
+///|
+/// Creates Bipartite Projection
 pub fn BipartiteReefProjection::new(
   source_nodes~ : Array[Int],
   sink_nodes~ : Array[Int],
-  bipartite_matrix~ : @matrix.DispersalMatrix
+  bipartite_matrix~ : @matrix.DispersalMatrix,
 ) -> BipartiteReefProjection {
   { source_nodes, sink_nodes, bipartite_matrix }
 }
 
-///| Extracts bipartite source-sink graph projection from general dispersal matrix
+///|
+/// Extracts bipartite source-sink graph projection from general dispersal matrix
 pub fn extract_bipartite_projection(
   mat : @matrix.DispersalMatrix,
   source_indices : Array[Int],
-  sink_indices : Array[Int]
+  sink_indices : Array[Int],
 ) -> BipartiteReefProjection {
   let num_sources = source_indices.length()
   let num_sinks = sink_indices.length()

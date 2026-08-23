@@ -100,4 +100,3 @@ pub fn SimulationResult::new(total_particles~ : Int, settled_count~ : Int, dead_
 // Type aliases
 
 // Traits
-

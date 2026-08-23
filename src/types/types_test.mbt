@@ -1,4 +1,5 @@
-///| Unit tests for spatial geometry, 3D math, demographic models, UTM projection, and core types
+///|
+/// Unit tests for spatial geometry, 3D math, demographic models, UTM projection, and core types
 test "point2d and 3d distance calculations" {
   let p1 = Point2D::new(110.0, 15.0)
   let p2 = Point2D::new(110.0, 16.0)
@@ -11,6 +12,7 @@ test "point2d and 3d distance calculations" {
   assert_true(abs(p3d_1.euclidean_distance(p3d_2) - 13.0) < 0.000001)
 }
 
+///|
 test "bounding box containment and 3d boxes" {
   let box = BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let inside = Point2D::new(110.0, 15.0)
@@ -28,6 +30,7 @@ test "bounding box containment and 3d boxes" {
   assert_true(box3d.contains(p3))
 }
 
+///|
 test "vector operations 2d and 3d" {
   let v1 = Vector2D::new(0.3, 0.4)
   assert_true(abs(v1.magnitude() - 0.5) < 0.000001)
@@ -44,6 +47,7 @@ test "vector operations 2d and 3d" {
   assert_true(abs(v3d.magnitude() - 3.0) < 0.000001)
 }
 
+///|
 test "spatial hash grid 2d queries" {
   let bounds = BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let grid = SpatialHashGrid2D::new(bounds, 2.0)
@@ -60,6 +64,7 @@ test "spatial hash grid 2d queries" {
   assert_true(nearby.length() >= 2)
 }
 
+///|
 test "reef node demographic models and beverton holt" {
   let reef = ReefNode::new(
     id=1,
@@ -77,6 +82,7 @@ test "reef node demographic models and beverton holt" {
   assert_true(bh_recruits > 0.0 && bh_recruits <= reef.carrying_capacity)
 }
 
+///|
 test "larval traits survival competency and DVM" {
   let traits = LarvalTraits::acropora_default()
   let surv_0 = traits.survival_rate(0.0)
@@ -102,6 +108,7 @@ test "larval traits survival competency and DVM" {
   }
 }
 
+///|
 test "flow field sampling tidal and ekman" {
   let box = BoundingBox::new(100.0, 10.0, 120.0, 20.0)
   let flow = FlowField::generate_coastal_jet(bounds=box, nx=10, ny=10)
@@ -117,6 +124,7 @@ test "flow field sampling tidal and ekman" {
   assert_true(ekman.magnitude() > 0.0)
 }
 
+///|
 test "utm projection conversion" {
   let p = Point2D::new(112.33, 16.83)
   let utm = convert_lat_lon_to_utm(p)

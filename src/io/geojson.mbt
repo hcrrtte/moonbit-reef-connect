@@ -1,4 +1,5 @@
-///| GeoJSON exporter for GIS mapping (QGIS/ArcGIS compatibility)
+///|
+/// GeoJSON exporter for GIS mapping (QGIS/ArcGIS compatibility)
 pub fn export_reefs_geojson(reefs : Array[@types.ReefNode]) -> String {
   let sb = StringBuilder::new()
   sb.write_string("{\n")
@@ -10,7 +11,9 @@ pub fn export_reefs_geojson(reefs : Array[@types.ReefNode]) -> String {
     sb.write_string("      \"type\": \"Feature\",\n")
     sb.write_string("      \"geometry\": {\n")
     sb.write_string("        \"type\": \"Point\",\n")
-    sb.write_string("        \"coordinates\": [\{reef.location.x}, \{reef.location.y}]\n")
+    sb.write_string(
+      "        \"coordinates\": [\{reef.location.x}, \{reef.location.y}]\n",
+    )
     sb.write_string("      },\n")
     sb.write_string("      \"properties\": {\n")
     sb.write_string("        \"id\": \{reef.id},\n")
@@ -30,11 +33,12 @@ pub fn export_reefs_geojson(reefs : Array[@types.ReefNode]) -> String {
   sb.to_string()
 }
 
-///| Exports directed connectivity network edges to GeoJSON LineString Features
+///|
+/// Exports directed connectivity network edges to GeoJSON LineString Features
 pub fn export_network_geojson(
   reefs : Array[@types.ReefNode],
   mat : @matrix.DispersalMatrix,
-  min_weight? : Double = 0.05
+  min_weight? : Double = 0.05,
 ) -> String {
   let sb = StringBuilder::new()
   sb.write_string("{\n")

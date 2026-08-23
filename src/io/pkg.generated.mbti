@@ -36,4 +36,3 @@ pub fn int_to_string(Int) -> String
 // Type aliases
 
 // Traits
-

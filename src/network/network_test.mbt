@@ -1,4 +1,5 @@
-///| Unit tests for reef graph, ecological metrics, Louvain community detection, HITS/Floyd-Warshall, Bipartite, and MaxFlow
+///|
+/// Unit tests for reef graph, ecological metrics, Louvain community detection, HITS/Floyd-Warshall, Bipartite, and MaxFlow
 test "reef graph construction and edge addition" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -22,6 +23,7 @@ test "reef graph construction and edge addition" {
   assert_eq(out_edges[0].weight, 0.75)
 }
 
+///|
 test "node ecological metrics and source sink ratio" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -59,6 +61,7 @@ test "node ecological metrics and source sink ratio" {
   assert_eq(m2.source_sink_ratio, -1.0)
 }
 
+///|
 test "louvain community detection" {
   let r1 = @types.ReefNode::new(
     id=1,
@@ -101,10 +104,26 @@ test "louvain community detection" {
   assert_eq(res.node_community_map[2], res.node_community_map[3])
 }
 
+///|
 test "hits eigenvector floyd warshall maxflow and bipartite projection" {
-  let r1 = @types.ReefNode::new(id=1, name="R1", location=@types.Point2D::new(100.0, 10.0), area_km2=5.0)
-  let r2 = @types.ReefNode::new(id=2, name="R2", location=@types.Point2D::new(101.0, 10.0), area_km2=5.0)
-  let r3 = @types.ReefNode::new(id=3, name="R3", location=@types.Point2D::new(102.0, 10.0), area_km2=5.0)
+  let r1 = @types.ReefNode::new(
+    id=1,
+    name="R1",
+    location=@types.Point2D::new(100.0, 10.0),
+    area_km2=5.0,
+  )
+  let r2 = @types.ReefNode::new(
+    id=2,
+    name="R2",
+    location=@types.Point2D::new(101.0, 10.0),
+    area_km2=5.0,
+  )
+  let r3 = @types.ReefNode::new(
+    id=3,
+    name="R3",
+    location=@types.Point2D::new(102.0, 10.0),
+    area_km2=5.0,
+  )
 
   let mat = @matrix.DispersalMatrix::new(3)
   mat.set(0, 1, 0.7)
