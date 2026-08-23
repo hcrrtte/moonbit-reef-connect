@@ -115,6 +115,127 @@ pub fn generate_sample_spratly_reefs() -> Array[@types.ReefNode] {
 }
 
 ///|
+/// Builds the fixed 12-node fixture used by the local benchmark.
+///
+/// The fixture combines the two deterministic sample regions and one explicit
+/// connector node. Spratly IDs are shifted so every transition row has a unique
+/// ecological source identifier during settlement accounting.
+pub fn generate_benchmark_reefs() -> Array[@types.ReefNode] {
+  let reefs = []
+  for reef in generate_sample_paracel_reefs() {
+    reefs.push(reef)
+  }
+  for index, reef in generate_sample_spratly_reefs() {
+    reefs.push(
+      @types.ReefNode::new(
+        id=5 + index,
+        name=reef.name,
+        location=reef.location,
+        area_km2=reef.area_km2,
+        carrying_capacity=reef.carrying_capacity,
+        habitat_quality=reef.habitat_quality,
+        substrate_type=reef.substrate_type,
+        larval_production=reef.larval_production,
+        is_mpa=reef.is_mpa,
+        buffer_radius_km=reef.buffer_radius_km,
+        substrate=reef.substrate,
+        degree_heating_weeks=reef.degree_heating_weeks,
+      ),
+    )
+  }
+  reefs.push(
+    @types.ReefNode::new(
+      id=11,
+      name="Benchmark Connector Reef",
+      location=@types.Point2D::new(113.35, 13.50),
+      area_km2=19.0,
+      habitat_quality=0.87,
+      substrate_type="HardCoral_Connector",
+      larval_production=420000.0,
+      buffer_radius_km=4.0,
+    ),
+  )
+  reefs
+}
+
+///|
+/// Runs the deterministic benchmark workload and returns measured indicators.
+pub fn run_benchmark_snapshot() -> @io.BenchmarkSnapshot {
+  let reefs = generate_benchmark_reefs()
+  let bounds = @types.BoundingBox::new(110.0, 8.0, 116.0, 18.0)
+  let flow = @types.FlowField::new(bounds~, nx=20, ny=20, diffusion_coeff=1.0)
+  let particles_per_reef = 80
+  let replicates = 3
+  let base_seed = 20260824
+  let config = @simulation.SimulationConfig::new(
+    total_duration_days=14.0,
+    dt_hours=1.0,
+    particles_per_reef~,
+  )
+  let simulator = @simulation.DispersalSimulator::new(flow~, reefs~, config~)
+  let summary = @simulation.run_replicates(simulator, replicates~, base_seed~)
+  let first_result = summary.results()[0]
+  let mat = @matrix.DispersalMatrix::from_simulation_result(
+    first_result, particles_per_reef,
+  )
+  let matrix_diagnostics = @matrix.validate_transition_matrix(mat)
+  let curve = @network.simulate_ordered_failures(reefs, mat, [0, 5, 10, 11])
+
+  let constraints = @mpa.MPAConstraints::new(
+    max_protected_area_km2=150.0,
+    target_num_mpas=4,
+    min_network_coverage=0.2,
+  )
+  let optimizer = @mpa.MPAOptimizer::new(reefs~, mat~, constraints~)
+  let greedy = optimizer.optimize_greedy()
+  let genetic = optimizer.optimize_genetic(
+    pop_size=12,
+    generations=10,
+    seed=base_seed,
+  )
+  let annealed = @mpa.SimulatedAnnealingOptimizer::new(
+    optimizer~,
+    initial_temp=40.0,
+    cooling_rate=0.92,
+    max_iterations=30,
+  ).optimize(seed=base_seed + 17)
+  let frontier = @mpa.compute_pareto_frontier([greedy, genetic, annealed])
+  let selected = if frontier.size() > 0 {
+    frontier.candidates[0]
+  } else {
+    greedy
+  }
+  let portfolio_metrics = @mpa.normalize_candidate(selected, constraints)
+
+  @io.BenchmarkSnapshot::new(
+    fixture_name="12-node-reference",
+    reef_count=reefs.length(),
+    particles_per_reef~,
+    replicates~,
+    base_seed~,
+    mean_settled_rate=summary.settled_rate_interval().mean_value(),
+    settled_ci_lower=summary.settled_rate_interval().lower_bound(),
+    settled_ci_upper=summary.settled_rate_interval().upper_bound(),
+    mean_dead_rate=summary.dead_rate_interval().mean_value(),
+    mean_lost_rate=summary.lost_rate_interval().mean_value(),
+    matrix_density=matrix_diagnostics.density(),
+    matrix_quality=matrix_diagnostics.quality_score(),
+    baseline_flux=curve.baseline_flux,
+    final_retention=curve.retention_at(curve.steps() - 1),
+    robustness_area=curve.area_under_curve(),
+    selected_mpas=portfolio_metrics.selected_count,
+    protected_area_km2=selected.total_area_km2,
+    portfolio_score=selected.network_retention_score,
+  )
+}
+
+///|
+/// Renders the deterministic benchmark as a CI-friendly key/value report.
+pub fn run_benchmark_report() -> String {
+  @io.format_benchmark_report(run_benchmark_snapshot())
+}
+
+///|
 /// Runs full connectivity simulation, MPA optimization, and prints executive report
 pub fn run_full_analysis_report() -> String {
   let reefs = generate_sample_paracel_reefs()
@@ -174,6 +295,7 @@ pub fn execute_cli_command(cmd : String) -> Unit {
       mat.set(1, 2, 0.3)
       println(@io.export_matrix_csv(mat))
     }
+    "benchmark" | "bench" => println(run_benchmark_report())
     _ => {
       println(
         "MoonBit Coral Reef Larval Dispersal & MPA Connectivity Analysis Library",
@@ -190,6 +312,9 @@ pub fn execute_cli_command(cmd : String) -> Unit {
       )
       println(
         "  moon run src/main.mbt -- csv      : Export transition matrix to CSV",
+      )
+      println(
+        "  moon run src/main.mbt -- benchmark: Run the deterministic local benchmark",
       )
     }
   }

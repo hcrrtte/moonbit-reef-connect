@@ -2,15 +2,22 @@
 package "hcrrtte/moonbit-reef-connect/src/cli"
 
 import {
+  "hcrrtte/moonbit-reef-connect/src/io",
   "hcrrtte/moonbit-reef-connect/src/types",
 }
 
 // Values
 pub fn execute_cli_command(String) -> Unit
 
+pub fn generate_benchmark_reefs() -> Array[@types.ReefNode]
+
 pub fn generate_sample_paracel_reefs() -> Array[@types.ReefNode]
 
 pub fn generate_sample_spratly_reefs() -> Array[@types.ReefNode]
+
+pub fn run_benchmark_report() -> String
+
+pub fn run_benchmark_snapshot() -> @io.BenchmarkSnapshot
 
 pub fn run_full_analysis_report() -> String
 

@@ -1,5 +1,6 @@
 import {
   "hcrrtte/moonbit-reef-connect/src/cli",
+  "moonbitlang/core/env",
 }
 
 pkgtype(kind: "executable")

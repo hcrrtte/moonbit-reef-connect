@@ -4,4 +4,5 @@ import {
   "hcrrtte/moonbit-reef-connect/src/matrix",
   "hcrrtte/moonbit-reef-connect/src/mpa",
   "hcrrtte/moonbit-reef-connect/src/io",
+  "hcrrtte/moonbit-reef-connect/src/network",
 }

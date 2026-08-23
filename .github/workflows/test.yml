@@ -65,3 +65,6 @@ jobs:
 
       - name: Run CLI smoke test
         run: moon run src/main.mbt -- sim
+
+      - name: Run deterministic benchmark smoke test
+        run: moon run src/main.mbt -- benchmark
